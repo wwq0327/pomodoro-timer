@@ -1,0 +1,514 @@
+/* ── 胡桃木黑胶机 / VINYL 33 ── */
+
+.theme-vinyl {
+  --room: #e9e1d5;
+  --wood-hi: #805232;
+  --wood: #5e3920;
+  --wood-lo: #3c2212;
+  --brass: #d4b06a;
+  --brass-lo: #8f6e33;
+  --wine: #7d2433;
+  --cream: #f5efe2;
+  --ink: #2b1d14;
+
+  background-color: var(--room);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 250, 240, 0.72), transparent 55%),
+    radial-gradient(rgba(60, 34, 18, 0.06) 1px, transparent 1.2px);
+  background-size: 100% 100%, 24px 24px;
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.theme-vinyl:has([data-pomodoro][data-phase='short']) {
+  --wine: #1d6b57;
+}
+
+.theme-vinyl:has([data-pomodoro][data-phase='long']) {
+  --wine: #3d4078;
+}
+
+.vn-stage {
+  --progress: 0;
+  --remaining: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 22px);
+  padding: clamp(14px, 2.6vw, 28px) clamp(12px, 3vw, 24px) max(22px, env(safe-area-inset-bottom));
+}
+
+.vn-top {
+  width: min(920px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #fffaf0;
+  border: 1.5px solid rgba(60, 34, 18, 0.25);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.vn-spec {
+  font-family: Georgia, 'Songti SC', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(60, 34, 18, 0.7);
+}
+
+/* 胡桃木唱机底座 */
+.turntable {
+  width: min(920px, 100%);
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 225, 195, 0.04) 0 3px,
+      rgba(0, 0, 0, 0.06) 3px 9px,
+      transparent 9px 18px
+    ),
+    linear-gradient(160deg, var(--wood-hi) 0%, var(--wood) 48%, var(--wood-lo) 100%);
+  border-radius: 26px;
+  border: 2px solid #2b180b;
+  padding: clamp(18px, 3vw, 30px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 200, 0.26),
+    0 28px 52px -18px rgba(34, 18, 8, 0.55),
+    0 8px 0 #2e190b;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(18px, 3vw, 28px);
+  align-items: center;
+}
+
+/* 左侧唱片盘区 */
+.platter-wrap {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+/* 金属转盘底圈 */
+.platter-rim {
+  position: relative;
+  width: 94%;
+  height: 94%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e0d3b5 0%, #8f7e5f 55%, #cfc09e 100%);
+  padding: 9px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+  display: grid;
+  place-items: center;
+}
+
+/* 漆黑黑胶唱片 */
+.lp-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 18deg,
+      rgba(255, 255, 255, 0.14) 0 14deg,
+      transparent 28deg 190deg,
+      rgba(255, 255, 255, 0.12) 202deg 220deg,
+      transparent 236deg 360deg
+    ),
+    repeating-radial-gradient(
+      circle,
+      #101012 0 2px,
+      #1d1c20 2px 4px,
+      #0c0c0e 4px 7px
+    );
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.85);
+  display: grid;
+  place-items: center;
+  animation: lp-spin 5.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.vn-stage[data-running='true'] .lp-disc {
+  animation-play-state: running;
+}
+
+@keyframes lp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 中心圆标 */
+.lp-label {
+  position: relative;
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cream) 0 68%, var(--wine) 68.5% 100%);
+  border: 3px solid #161414;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15% 10%;
+  color: #2b1d14;
+  text-align: center;
+  transition: background 0.35s ease;
+}
+
+.lp-side {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--wine);
+}
+
+.lp-task {
+  font-size: 9.5px;
+  font-weight: 800;
+  max-width: 84%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #2b1d14;
+}
+
+.lp-spindle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #fff5dd 0%, #a58f65 75%);
+  border: 2px solid #2b2118;
+}
+
+/* 唱臂组件：随进度从外圈缓缓摆向内圈 */
+.tonearm-pivot {
+  position: absolute;
+  top: 2%;
+  right: 1%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0deb5 0%, var(--brass) 45%, var(--brass-lo) 100%);
+  border: 2px solid #2e1e0e;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.48);
+  z-index: 4;
+}
+
+.tonearm-shaft {
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  width: 8px;
+  height: 58%;
+  min-height: 170px;
+  transform-origin: 50% 0%;
+  /* 待机停在外侧；运行中随 progress 向内圈摆动 */
+  transform: rotate(calc(12deg + var(--progress) * 20deg));
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.vn-stage[data-running='false'][data-paused='false'] .tonearm-shaft {
+  transform: rotate(-8deg);
+}
+
+.arm-bar {
+  width: 7px;
+  height: 100%;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f3e2bb 0%, var(--brass) 50%, var(--brass-lo) 100%);
+  box-shadow: -3px 6px 8px rgba(0, 0, 0, 0.42);
+}
+
+.arm-head {
+  width: 18px;
+  height: 28px;
+  margin: -4px auto 0;
+  border-radius: 4px;
+  background: #1b1715;
+  border: 1.5px solid var(--brass);
+  transform: rotate(22deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* 右侧控制台 */
+.vn-deck {
+  background: linear-gradient(180deg, #efe7d8 0%, #dfd4bf 100%);
+  border: 2px solid #2e1c0f;
+  border-radius: 18px;
+  padding: clamp(16px, 2.4vw, 22px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 8px 18px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vn-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(43, 29, 20, 0.16);
+}
+
+.vn-time {
+  font-family: Georgia, 'Songti SC', serif;
+  font-size: clamp(2.6rem, 6vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.vn-status {
+  text-align: right;
+}
+
+.vn-phase-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--wine);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.vn-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(43, 29, 20, 0.65);
+}
+
+.vn-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.vn-phase-btn {
+  min-height: 44px;
+  border: 1.5px solid rgba(43, 29, 20, 0.28);
+  border-radius: 10px;
+  background: #f8f2e6;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vn-phase-btn.is-active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+.vn-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 8px;
+}
+
+.vn-btn {
+  min-height: 52px;
+  border: 1.5px solid #2e1c0f;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #faf4e8 0%, #e4d8c3 100%);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #5b4634;
+}
+
+.vn-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #5b4634;
+}
+
+.vn-btn-play {
+  background: linear-gradient(180deg, #e5c685 0%, var(--brass) 100%);
+  color: #26160b;
+  font-size: 17px;
+  box-shadow: 0 3px 0 var(--brass-lo);
+}
+
+.vn-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(43, 29, 20, 0.68);
+}
+
+.vn-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(43, 29, 20, 0.14);
+  overflow: hidden;
+}
+
+.vn-fill {
+  height: 100%;
+  width: calc(var(--progress) * 100%);
+  background: var(--wine);
+}
+
+.vn-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vn-cell {
+  padding: 7px;
+  background: #f8f2e6;
+  border: 1.5px solid rgba(43, 29, 20, 0.18);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.vn-step {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vn-step button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(43, 29, 20, 0.3);
+  border-radius: 5px;
+  background: #fffaf0;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.vn-step input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.vn-step input::-webkit-outer-spin-button,
+.vn-step input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.vn-foot-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(43, 29, 20, 0.72);
+}
+
+.vn-foot-line label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.vn-foot-line input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--wine);
+}
+
+.vn-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.vn-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wine);
+}
+
+.vn-dot.is-lit {
+  background: var(--wine);
+}
+
+.vn-extras {
+  width: min(920px, 100%);
+  --tx-bg: rgba(255, 250, 240, 0.85);
+  --tx-ink: #2b1d14;
+  --tx-muted: rgba(43, 29, 20, 0.65);
+  --tx-border: rgba(43, 29, 20, 0.24);
+  --tx-accent: var(--wine);
+}
+
+@media (max-width: 820px) {
+  .turntable {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .platter-wrap {
+    max-width: 320px;
+  }
+
+  .tonearm-shaft {
+    min-height: 145px;
+  }
+}
+
+@media (max-width: 480px) {
+  .platter-wrap {
+    max-width: 270px;
+  }
+
+  .tonearm-pivot {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tonearm-shaft {
+    left: 15px;
+    top: 17px;
+    min-height: 120px;
+  }
+}

@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/tape.css';
+---
+
+<BaseLayout
+  title="磁带随身听 · WALKMAN 82"
+  description="80 年代金属宝蓝卡带随身听番茄钟：双卷轴实时旋转、磁带卷厚度消长、机械实体走带按键，适配手机、平板与桌面。"
+  bodyClass="theme-tape"
+>
+  <div class="tape-stage" data-pomodoro data-phase="focus" data-running="false">
+    <header class="tape-topbar">
+      <a class="tape-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="tape-spec">STEREO CASSETTE · 1982</span>
+    </header>
+
+    <main class="walkman" aria-label="磁带随身听番茄时钟">
+      <aside class="wm-silver" aria-hidden="true">
+        <span class="wm-vert">AUTO REVERSE</span>
+        <div class="wm-led-col">
+          <span class="wm-batt"></span>
+          <span class="wm-batt-lbl">BATT</span>
+        </div>
+      </aside>
+
+      <div class="wm-body">
+        <div class="wm-head">
+          <div class="wm-brand">
+            <strong>WALKMAN</strong>
+            <span>MODEL 82</span>
+          </div>
+          <div class="wm-counter-box">
+            <span class="wm-phase-pill" data-phase-label>专注</span>
+            <span class="wm-time" data-time>25:00</span>
+          </div>
+        </div>
+
+        <div class="cassette-window">
+          <div class="cassette">
+            <div class="cass-stripe" aria-hidden="true"></div>
+            <div class="cass-label-row">
+              <span class="cass-side">SIDE A</span>
+              <span class="cass-task" data-task-display data-task-empty="FOCUS MIX TAPE">FOCUS MIX TAPE</span>
+              <span class="cass-len" data-total-label>25:00</span>
+            </div>
+
+            <div class="reel-bay" aria-hidden="true">
+              <div class="reel-slot">
+                <div class="tape-pancake pancake-left"></div>
+                <svg class="reel-gear" viewBox="0 0 60 60">
+                  <circle cx="30" cy="30" r="24" fill="#f3ede0" stroke="#181b22" stroke-width="3" />
+                  <circle cx="30" cy="30" r="9" fill="#1e2430" />
+                  {[0, 60, 120, 180, 240, 300].map((deg) => (
+                    <rect x="27" y="10" width="6" height="9" rx="1.5" fill="#1e2430" transform={`rotate(${deg} 30 30)`} />
+                  ))}
+                </svg>
+              </div>
+
+              <div class="reel-window-mid">
+                <span class="wm-pct" data-percent>0%</span>
+                <div class="wm-prog-track"><div class="wm-prog-fill"></div></div>
+              </div>
+
+              <div class="reel-slot">
+                <div class="tape-pancake pancake-right"></div>
+                <svg class="reel-gear" viewBox="0 0 60 60">
+                  <circle cx="30" cy="30" r="24" fill="#f3ede0" stroke="#181b22" stroke-width="3" />
+                  <circle cx="30" cy="30" r="9" fill="#1e2430" />
+                  {[0, 60, 120, 180, 240, 300].map((deg) => (
+                    <rect x="27" y="10" width="6" height="9" rx="1.5" fill="#1e2430" transform={`rotate(${deg} 30 30)`} />
+                  ))}
+                </svg>
+              </div>
+            </div>
+
+            <div class="cass-feet" aria-hidden="true">
+              <span>NO. <b data-completed>0</b></span>
+              <span>CYCLE <b data-cycle-count>0/4</b></span>
+              <span data-state-code>READY</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wm-modes" role="group" aria-label="计时阶段">
+          <button type="button" class="wm-mode-btn is-active" data-phase="focus">A · 专注</button>
+          <button type="button" class="wm-mode-btn" data-phase="short">B · 小憩</button>
+          <button type="button" class="wm-mode-btn" data-phase="long">C · 长休</button>
+        </div>
+
+        <div class="wm-keys">
+          <button type="button" class="mech-key" data-reset>
+            <span>重置</span>
+            <small>■ STOP</small>
+          </button>
+          <button type="button" class="mech-key mech-play" data-toggle aria-pressed="false">
+            <span data-toggle-label>开始</span>
+            <small>▶ PLAY</small>
+          </button>
+          <button type="button" class="mech-key" data-skip>
+            <span>跳过</span>
+            <small>» FF</small>
+          </button>
+        </div>
+
+        <div class="wm-settings">
+          <div class="wm-cell">
+            <span>FOCUS / 分</span>
+            <div class="wm-step-row">
+              <button type="button" class="wm-step-btn" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+              <input class="wm-input" type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+              <button type="button" class="wm-step-btn" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+            </div>
+          </div>
+          <div class="wm-cell">
+            <span>SHORT / 分</span>
+            <div class="wm-step-row">
+              <button type="button" class="wm-step-btn" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+              <input class="wm-input" type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+              <button type="button" class="wm-step-btn" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+            </div>
+          </div>
+          <div class="wm-cell">
+            <span>LONG / 分</span>
+            <div class="wm-step-row">
+              <button type="button" class="wm-step-btn" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+              <input class="wm-input" type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+              <button type="button" class="wm-step-btn" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+            </div>
+          </div>
+          <div class="wm-cell">
+            <span>SOUND</span>
+            <label class="wm-sound-lbl">
+              <strong data-sound-label>ON</strong>
+              <input type="checkbox" data-sound checked aria-label="提示音开关" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="tape-extras">
+      <TimerExtras placeholder="给这盘磁带写个标题（同步印在贴纸上）" />
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) mountPomodoro(root, 'pomodoro:settings:tape', { soundProfile: 'tape' });
+  </script>
+</BaseLayout>

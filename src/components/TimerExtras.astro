@@ -1,0 +1,196 @@
+---
+interface Props {
+  placeholder?: string;
+}
+const { placeholder = '这次要专注什么？（选填）' } = Astro.props;
+---
+
+<section class="timer-extras" aria-label="专注便签与偏好设置">
+  <div class="tx-row tx-main">
+    <label class="tx-task-wrap">
+      <span class="tx-label">便签</span>
+      <input
+        class="tx-task"
+        type="text"
+        maxlength="32"
+        placeholder={placeholder}
+        data-task-input
+        aria-label="当前专注事项"
+      />
+    </label>
+
+    <div class="tx-stats" aria-live="polite">
+      <span>今日 <b data-today-count>0</b> 颗</span>
+      <span class="tx-sep">·</span>
+      <span><b data-today-minutes>0</b> 分钟</span>
+    </div>
+
+    <button type="button" class="tx-preview" data-sound-test title="试听本款到点提示音">
+      ♪ 试听
+    </button>
+  </div>
+
+  <div class="tx-row tx-prefs">
+    <label class="tx-check">
+      <input type="checkbox" data-sfx checked />
+      <span>按键音效</span>
+    </label>
+    <label class="tx-check">
+      <input type="checkbox" data-auto-continue />
+      <span>自动连播</span>
+    </label>
+    <label class="tx-check">
+      <input type="checkbox" data-notify />
+      <span>系统通知</span>
+    </label>
+    <span class="tx-hint">计时中自动防息屏</span>
+  </div>
+</section>
+
+<style>
+  .timer-extras {
+    width: 100%;
+    max-width: var(--tx-max, 100%);
+    margin: 0 auto;
+    padding: 10px 14px;
+    background: var(--tx-bg, rgba(255, 255, 255, 0.72));
+    color: var(--tx-ink, #1e2230);
+    border: var(--tx-border-w, 1.5px) solid var(--tx-border, rgba(30, 34, 48, 0.22));
+    border-radius: var(--tx-radius, 14px);
+    box-shadow: var(--tx-shadow, none);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    backdrop-filter: blur(6px);
+  }
+
+  .tx-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .tx-task-wrap {
+    flex: 1 1 200px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tx-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--tx-muted, rgba(30, 34, 48, 0.65));
+    white-space: nowrap;
+  }
+
+  .tx-task {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--tx-border, rgba(30, 34, 48, 0.22));
+    background: var(--tx-input-bg, rgba(255, 255, 255, 0.72));
+    color: var(--tx-ink, #1e2230);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .tx-task::placeholder {
+    color: var(--tx-muted, rgba(30, 34, 48, 0.65));
+    font-weight: 500;
+  }
+
+  .tx-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tx-muted, rgba(30, 34, 48, 0.65));
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tx-stats b {
+    color: var(--tx-ink, #1e2230);
+    font-weight: 900;
+  }
+
+  .tx-preview {
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1.5px solid var(--tx-border, rgba(30, 34, 48, 0.22));
+    background: var(--tx-btn-bg, transparent);
+    color: var(--tx-ink, #1e2230);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+  }
+
+  .tx-preview:hover {
+    background: var(--tx-accent, #1a3af0);
+    color: #fff;
+    border-color: var(--tx-accent, #1a3af0);
+  }
+
+  .tx-preview:active {
+    transform: translateY(1px);
+  }
+
+  .tx-prefs {
+    padding-top: 7px;
+    border-top: 1px dashed var(--tx-border, rgba(30, 34, 48, 0.22));
+    justify-content: flex-start;
+  }
+
+  .tx-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tx-muted, rgba(30, 34, 48, 0.65));
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tx-check input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--tx-accent, #1a3af0);
+    cursor: pointer;
+  }
+
+  .tx-hint {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tx-muted, rgba(30, 34, 48, 0.65));
+    opacity: 0.82;
+  }
+
+  @media (max-width: 600px) {
+    .timer-extras {
+      padding: 10px 12px;
+    }
+
+    .tx-hint {
+      display: none;
+    }
+
+    .tx-task-wrap {
+      flex-basis: 100%;
+    }
+  }
+</style>

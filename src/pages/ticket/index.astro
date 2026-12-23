@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/ticket.css';
+
+const barSegs = Array.from({ length: 20 }, (_, i) => i);
+---
+
+<BaseLayout
+  title="票根打印机 · TICKET 09"
+  description="复古热敏小票打印机番茄钟：专注任务印成车票票面，蓝色邮戳盖章记录完成次数，适配手机、平板与桌面。"
+  bodyClass="theme-ticket"
+>
+  <div class="tk-stage" data-pomodoro data-phase="focus" data-running="false">
+    <header class="tk-top">
+      <a class="tk-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="tk-code">THERMAL TICKET · NO.09</span>
+    </header>
+
+    <main class="tk-layout">
+      <section class="printer-col" aria-label="热敏票根计时器">
+        <div class="printer-head">
+          <div class="printer-top-row">
+            <span class="printer-brand">TICKET 09</span>
+            <span class="printer-led"><i></i><span data-state-code>READY</span></span>
+          </div>
+          <div class="paper-slot" aria-hidden="true"></div>
+        </div>
+
+        <article class="receipt">
+          <div class="rc-title">
+            <strong>专注车票</strong>
+            <span>POMODORO TRANSIT PASS</span>
+          </div>
+
+          <div class="rc-kv">
+            <span>ITEM</span>
+            <b data-task-display data-task-empty="安静专注一会儿">安静专注一会儿</b>
+          </div>
+          <div class="rc-kv">
+            <span>MODE</span>
+            <b data-phase-label>专注</b>
+          </div>
+          <div class="rc-kv">
+            <span>TOTAL</span>
+            <span data-total-label>25:00</span>
+          </div>
+
+          <div class="rc-hero">
+            <span class="rc-stamp" data-state-text>准备就绪</span>
+            <div class="rc-time" data-time>25:00</div>
+            <div class="rc-sub">进度 <b data-percent>0%</b> · 累计 <b data-completed>0</b> 张</div>
+          </div>
+
+          <div class="rc-blocks" data-blocks aria-hidden="true">
+            {barSegs.map((i) => (
+              <span class="rc-blk is-filled" data-block={String(i)}></span>
+            ))}
+          </div>
+
+          <div class="rc-barcode" aria-hidden="true"></div>
+          <div class="rc-foot" data-rc-date>THANK YOU FOR FOCUSING</div>
+        </article>
+      </section>
+
+      <section class="tk-controls">
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <span>票种选择</span>
+            <span>TYPE</span>
+          </div>
+          <div class="tk-phases" role="group" aria-label="计时阶段">
+            <button type="button" class="tk-phase-btn is-active" data-phase="focus">专注票</button>
+            <button type="button" class="tk-phase-btn" data-phase="short">小憩票</button>
+            <button type="button" class="tk-phase-btn" data-phase="long">长休票</button>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <span>出票控制</span>
+            <span>PRINT</span>
+          </div>
+          <div class="tk-actions">
+            <button type="button" class="tk-btn" data-reset>重置</button>
+            <button type="button" class="tk-btn tk-btn-main" data-toggle aria-pressed="false">
+              <span data-toggle-label>开始</span>
+            </button>
+            <button type="button" class="tk-btn" data-skip>跳过</button>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <span>本轮验票孔</span>
+            <span data-cycle-count>0/4</span>
+          </div>
+          <div class="tk-stubs" data-cycle-dots aria-hidden="true">
+            <div class="tk-stub" data-cycle-dot>#01</div>
+            <div class="tk-stub" data-cycle-dot>#02</div>
+            <div class="tk-stub" data-cycle-dot>#03</div>
+            <div class="tk-stub" data-cycle-dot>#04</div>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <span>自定义时长（分钟）</span>
+            <span>MIN</span>
+          </div>
+          <div class="tk-settings">
+            <div class="tk-step">
+              <span>专注</span>
+              <div class="tk-step-row">
+                <button type="button" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+                <input type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+                <button type="button" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+              </div>
+            </div>
+            <div class="tk-step">
+              <span>小憩</span>
+              <div class="tk-step-row">
+                <button type="button" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+                <input type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+                <button type="button" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+              </div>
+            </div>
+            <div class="tk-step">
+              <span>长休</span>
+              <div class="tk-step-row">
+                <button type="button" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+                <input type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+                <button type="button" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="tk-snd-line">
+            <label>
+              <input type="checkbox" data-sound checked />
+              <span>走纸与盖章音效</span>
+            </label>
+            <span data-sound-label>ON</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="tk-extras">
+      <TimerExtras placeholder="填写本张票根事项（实时印在 ITEM 行）" />
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    const dateEl = root?.querySelector<HTMLElement>('[data-rc-date]');
+    if (dateEl) {
+      const d = new Date();
+      dateEl.textContent = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} · THANK YOU FOR FOCUSING`;
+    }
+    if (root) mountPomodoro(root, 'pomodoro:settings:ticket', { soundProfile: 'ticket' });
+  </script>
+</BaseLayout>

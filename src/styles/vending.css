@@ -1,0 +1,518 @@
+/* ── 街角贩卖机 / CAN 120 ── */
+
+.theme-vending {
+  --sky: #d9ecfa;
+  --machine: #2b7cd3;
+  --machine-hi: #4194eb;
+  --machine-lo: #1b599e;
+  --drink: #e84333;
+  --drink-hi: #ff7a66;
+  --drink-lo: #a62216;
+  --ink: #162940;
+
+  background-color: var(--sky);
+  background-image:
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.8), transparent 50%),
+    linear-gradient(rgba(43, 124, 211, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 124, 211, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px, 26px 26px;
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.theme-vending:has([data-pomodoro][data-phase='short']) {
+  --drink: #1ea896;
+  --drink-hi: #5ee2d0;
+  --drink-lo: #0f6e61;
+}
+
+.theme-vending:has([data-pomodoro][data-phase='long']) {
+  --drink: #599c3c;
+  --drink-hi: #94d66f;
+  --drink-lo: #356620;
+}
+
+.vm-stage {
+  --progress: 0;
+  --remaining: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 22px);
+  padding: clamp(14px, 2.6vw, 26px) clamp(12px, 3vw, 24px) max(22px, env(safe-area-inset-bottom));
+}
+
+.vm-top {
+  width: min(860px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vm-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(22, 41, 64, 0.16);
+}
+
+.vm-price {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #1b599e;
+}
+
+/* 贩卖机外壳 */
+.vending {
+  width: min(860px, 100%);
+  background: linear-gradient(180deg, var(--machine-hi) 0%, var(--machine) 22%, var(--machine-lo) 100%);
+  border: 3px solid #133966;
+  border-radius: 26px;
+  padding: clamp(16px, 2.6vw, 24px);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    0 24px 46px -18px rgba(19, 57, 102, 0.48),
+    0 8px 0 #133966;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(14px, 2.4vw, 22px);
+}
+
+/* 左侧发光橱窗 */
+.vm-window {
+  background: linear-gradient(180deg, #fffdf8 0%, #f1f6fb 100%);
+  border: 3px solid #133966;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: inset 0 6px 14px rgba(19, 57, 102, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.vm-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(22, 41, 64, 0.12);
+}
+
+.vm-logo {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.vm-badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--drink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* 主角饮料罐 */
+.can-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 6px 0;
+}
+
+.can-body {
+  position: relative;
+  width: 122px;
+  height: 196px;
+  border-radius: 16px / 10px;
+  background: #e9eef3;
+  border: 3px solid #1b2f47;
+  overflow: hidden;
+  box-shadow: 0 12px 22px -10px rgba(19, 57, 102, 0.35);
+}
+
+.can-rim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(90deg, #b8c2cc 0%, #f5f8fa 45%, #8f9ba8 100%);
+  border-bottom: 2px solid #1b2f47;
+  z-index: 3;
+}
+
+.can-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--remaining) * 93%);
+  background: linear-gradient(180deg, var(--drink-hi) 0%, var(--drink) 35%, var(--drink-lo) 100%);
+  transition: height 0.3s linear, background 0.3s ease;
+}
+
+.can-label {
+  position: absolute;
+  inset: 28px 8px 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.can-flavor {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.can-task {
+  font-size: 13px;
+  font-weight: 900;
+  max-width: 96px;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.can-pct {
+  margin-top: 4px;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.can-shine {
+  position: absolute;
+  top: 14px;
+  bottom: 0;
+  left: 16px;
+  width: 12px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 泡腾气泡 */
+.bubble {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  bottom: 10%;
+  animation: fizz 2.2s ease-in infinite;
+  animation-play-state: paused;
+}
+
+.vm-stage[data-running='true'] .bubble {
+  animation-play-state: running;
+}
+
+.b1 { left: 22%; animation-delay: 0s; }
+.b2 { left: 54%; width: 6px; height: 6px; animation-delay: 0.6s; }
+.b3 { left: 74%; width: 10px; height: 10px; animation-delay: 1.1s; }
+
+@keyframes fizz {
+  from { transform: translateY(0); opacity: 0.8; }
+  to { transform: translateY(-130px); opacity: 0; }
+}
+
+.vm-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vm-time {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vm-sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(22, 41, 64, 0.68);
+}
+
+/* 底部取货口 */
+.vm-tray {
+  background: #1a2d45;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 2px solid #0e1e33;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vm-tray-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.vm-cans {
+  display: flex;
+  gap: 8px;
+}
+
+.mini-can {
+  width: 22px;
+  height: 30px;
+  border-radius: 5px / 3px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.28);
+  background: transparent;
+}
+
+.mini-can.is-lit {
+  border-style: solid;
+  border-color: #fff;
+  background: linear-gradient(180deg, #ff7a66 0%, #e84333 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* 右侧按钮操控区 */
+.vm-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vm-drink-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drink-btn {
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 2px solid #133966;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #e5eef8 100%);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 0 #133966;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.drink-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #133966;
+}
+
+.drink-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.drink-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #133966;
+}
+
+.d-red { background: #e84333; }
+.d-teal { background: #1ea896; }
+.d-green { background: #599c3c; }
+
+.drink-led {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dce5f0;
+  color: #5b6d82;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.drink-btn.is-active .drink-led {
+  background: var(--drink);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(232, 67, 51, 0.45);
+}
+
+.vm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 8px;
+}
+
+.vm-act {
+  min-height: 52px;
+  border: 2px solid #133966;
+  border-radius: 12px;
+  background: #f5f9fd;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #133966;
+}
+
+.vm-act:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #133966;
+}
+
+.vm-act-main {
+  background: #ffd43b;
+  font-size: 17px;
+}
+
+.vm-settings {
+  background: rgba(16, 48, 86, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  padding: 12px;
+  color: #fff;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vm-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.vm-step {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.vm-step button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.vm-step input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.vm-step input::-webkit-outer-spin-button,
+.vm-step input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.vm-sound-line {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.vm-sound-line label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.vm-sound-line input {
+  width: 15px;
+  height: 15px;
+  accent-color: #ffd43b;
+}
+
+.vm-extras {
+  width: min(860px, 100%);
+  --tx-bg: rgba(255, 255, 255, 0.88);
+  --tx-ink: #162940;
+  --tx-muted: rgba(22, 41, 64, 0.68);
+  --tx-border: rgba(22, 41, 64, 0.22);
+  --tx-accent: #2b7cd3;
+}
+
+@media (max-width: 780px) {
+  .vending {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .can-stage {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .can-body {
+    height: 168px;
+    width: 108px;
+  }
+
+  .vm-readout {
+    text-align: center;
+  }
+}

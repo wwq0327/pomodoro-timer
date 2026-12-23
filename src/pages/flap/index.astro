@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/flap.css';
+
+const meterSegs = Array.from({ length: 24 }, (_, i) => i);
+const initialDigits = ['2', '5', '0', '0'];
+---
+
+<BaseLayout
+  title="机械翻页 · SOLARI 74"
+  description="70 年代复古工业机械翻页番茄钟：真实 3D 翻页动画、烤漆墨绿机身与琥珀指示灯，适配手机、平板与桌面。"
+  bodyClass="theme-flap"
+>
+  <div class="flap-stage" data-pomodoro data-phase="focus" data-running="false">
+    <header class="flap-topbar">
+      <a class="flap-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="flap-meta-top">Split-Flap Timer · 1974</span>
+    </header>
+
+    <main class="solari" aria-label="机械翻页番茄时钟">
+      <span class="screw screw-tl" aria-hidden="true"></span>
+      <span class="screw screw-tr" aria-hidden="true"></span>
+      <span class="screw screw-bl" aria-hidden="true"></span>
+      <span class="screw screw-br" aria-hidden="true"></span>
+
+      <div class="solari-head">
+        <div class="solari-badge">
+          <span class="solari-logo">SOLARI</span>
+          <span class="solari-model">Model 74 · Pomodoro</span>
+        </div>
+
+        <div class="solari-indicators">
+          <div class="lamp-row" data-cycle-dots aria-label="本轮已完成次数">
+            <span class="lamp-label">CYCLE</span>
+            <span class="cycle-lamp" data-cycle-dot></span>
+            <span class="cycle-lamp" data-cycle-dot></span>
+            <span class="cycle-lamp" data-cycle-dot></span>
+            <span class="cycle-lamp" data-cycle-dot></span>
+          </div>
+          <div class="status-window" aria-live="polite">
+            <i class="status-pip" aria-hidden="true"></i>
+            <span data-state-code>READY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="flip-bay">
+          <div class="flip-bay-meta">
+            <span>TOTAL <span data-total-label>25:00</span> · DONE <b data-completed>0</b></span>
+            <span class="flip-phase-tag" data-phase-label>专注</span>
+          </div>
+
+          <span class="sr-only" data-time>25:00</span>
+
+          <div class="flip-row" aria-hidden="true">
+            {initialDigits.map((digit, index) => (
+              <>
+                {index === 2 && (
+                  <div class="flap-colon">
+                    <span class="colon-dot"></span>
+                    <span class="colon-dot"></span>
+                  </div>
+                )}
+                <div class="flap-card" data-flap-index={String(index)}>
+                  <div class="flap-half flap-top"><span>{digit}</span></div>
+                  <div class="flap-half flap-bottom"><span>{digit}</span></div>
+                  <div class="flap-half flap-fold-top"><span>{digit}</span></div>
+                  <div class="flap-half flap-fold-bottom"><span>{digit}</span></div>
+                </div>
+              </>
+            ))}
+          </div>
+
+          <div class="meter-row" aria-hidden="true">
+            <div class="meter-blocks" data-blocks>
+              {meterSegs.map((seg) => (
+                <span class="meter-seg is-filled" data-block={String(seg)}></span>
+              ))}
+            </div>
+            <span class="meter-pct" data-percent>0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="deck-left">
+          <div class="rocker" role="group" aria-label="计时阶段">
+            <button type="button" class="rocker-btn is-active" data-phase="focus">专注</button>
+            <button type="button" class="rocker-btn" data-phase="short">小憩</button>
+            <button type="button" class="rocker-btn" data-phase="long">长休</button>
+          </div>
+
+          <div class="bay">
+            <div class="bay-cell">
+              <span class="bay-label">Focus</span>
+              <div class="bay-ctrl">
+                <button type="button" class="bay-step" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+                <input class="bay-input" type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" aria-label="专注分钟数" />
+                <button type="button" class="bay-step" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+              </div>
+            </div>
+
+            <div class="bay-cell">
+              <span class="bay-label">Short</span>
+              <div class="bay-ctrl">
+                <button type="button" class="bay-step" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+                <input class="bay-input" type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" aria-label="小憩分钟数" />
+                <button type="button" class="bay-step" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+              </div>
+            </div>
+
+            <div class="bay-cell">
+              <span class="bay-label">Long</span>
+              <div class="bay-ctrl">
+                <button type="button" class="bay-step" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+                <input class="bay-input" type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" aria-label="长休分钟数" />
+                <button type="button" class="bay-step" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+              </div>
+            </div>
+
+            <div class="bay-cell">
+              <span class="bay-label">Chime</span>
+              <label class="chime-toggle">
+                <input type="checkbox" data-sound checked aria-label="提示音开关" />
+                <span class="chime-state" data-sound-label>ON</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-keys">
+          <button type="button" class="hw-key" data-reset>重置</button>
+          <button type="button" class="hw-key hw-key-main" data-toggle aria-pressed="false">
+            <span data-toggle-label>开始</span>
+          </button>
+          <button type="button" class="hw-key" data-skip>跳过</button>
+        </div>
+      </div>
+    </main>
+
+    <div class="flap-extras">
+      <TimerExtras placeholder="记下本轮任务（可选）" />
+    </div>
+
+    <footer class="flap-foot">
+      <span class="flap-desk-only">按空格键开始 / 暂停 · 切换标签页不漂移</span>
+      <span>每完成 4 个专注，四枚指示灯点亮并进入长休息</span>
+    </footer>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) {
+      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-flap-index]')).map(
+        (el) => ({
+          el,
+          top: el.querySelector('.flap-top span') as HTMLElement,
+          bottom: el.querySelector('.flap-bottom span') as HTMLElement,
+          foldTop: el.querySelector('.flap-fold-top span') as HTMLElement,
+          foldBottom: el.querySelector('.flap-fold-bottom span') as HTMLElement,
+          current: el.querySelector('.flap-top span')?.textContent ?? '0',
+          timer: 0,
+        }),
+      );
+
+      const flipTo = (card: (typeof cards)[number], next: string, animate: boolean) => {
+        if (next === card.current) return;
+        const prev = card.current;
+        card.current = next;
+
+        if (!animate) {
+          card.top.textContent = next;
+          card.bottom.textContent = next;
+          card.foldTop.textContent = next;
+          card.foldBottom.textContent = next;
+          return;
+        }
+
+        window.clearTimeout(card.timer);
+        card.el.classList.remove('is-flipping');
+        card.foldTop.textContent = prev;
+        card.bottom.textContent = prev;
+        card.top.textContent = next;
+        card.foldBottom.textContent = next;
+        void card.el.offsetWidth;
+        card.el.classList.add('is-flipping');
+
+        card.timer = window.setTimeout(() => {
+          card.bottom.textContent = next;
+          card.el.classList.remove('is-flipping');
+        }, 480);
+      };
+
+      let initialized = false;
+      mountPomodoro(root, 'pomodoro:settings:flap', {
+        soundProfile: 'flap',
+        onState({ formatted }) {
+          const clean = formatted.replace(':', '');
+          // 若超过 99 分钟（如 120:00），取前两位和后两位或动态显示
+          const padded = clean.length > 4 ? formatted.split(':').map((p) => p.slice(-2)).join('') : clean.padStart(4, '0');
+          // 超过 99 分钟时在两位分钟卡里显示完整数字
+          const [minPart, secPart] = formatted.split(':');
+          const tokens =
+            minPart.length > 2
+              ? [minPart.slice(0, -1), minPart.slice(-1), secPart[0] ?? '0', secPart[1] ?? '0']
+              : [padded[0], padded[1], padded[2], padded[3]];
+          cards.forEach((card, i) => flipTo(card, tokens[i] ?? '0', initialized));
+          initialized = true;
+        },
+      });
+    }
+  </script>
+</BaseLayout>

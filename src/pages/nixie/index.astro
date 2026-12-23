@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/nixie.css';
+
+const fuelSegs = Array.from({ length: 20 }, (_, i) => i);
+---
+
+<BaseLayout
+  title="辉光管指令舱 · APOLLO 11"
+  description="复古航天辉光管番茄钟：玻璃管灯丝叠影数字、燃料余量表与指令指示灯，适配手机、平板与桌面。"
+  bodyClass="theme-nixie"
+>
+  <div class="nx-stage" data-pomodoro data-phase="focus" data-running="false">
+    <header class="nx-top">
+      <a class="nx-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="nx-code">CM-11 · NIXIE TIMER</span>
+    </header>
+
+    <main class="apollo-panel" aria-label="辉光管指令舱番茄时钟">
+      <div class="hazard-bar" aria-hidden="true"></div>
+
+      <div class="nx-head">
+        <div class="nx-mission">
+          <span class="nx-tag" data-phase-label>专注</span>
+          <span class="nx-task-plate" data-task-display data-task-empty="MISSION · FOCUS">MISSION · FOCUS</span>
+        </div>
+
+        <div class="nx-orbit-row">
+          <span>ORBIT</span>
+          <div class="nx-lamps" data-cycle-dots aria-hidden="true">
+            <span class="nx-lamp" data-cycle-dot></span>
+            <span class="nx-lamp" data-cycle-dot></span>
+            <span class="nx-lamp" data-cycle-dot></span>
+            <span class="nx-lamp" data-cycle-dot></span>
+          </div>
+          <span data-state-code>READY</span>
+        </div>
+      </div>
+
+      <div class="tube-rack">
+        <span class="sr-only" data-time>25:00</span>
+
+        <div class="tube-row" aria-hidden="true">
+          <div class="nixie-tube"><span class="nixie-ghost">8</span><span class="nixie-digit" data-nx="0">2</span><span class="nixie-base"></span></div>
+          <div class="nixie-tube"><span class="nixie-ghost">8</span><span class="nixie-digit" data-nx="1">5</span><span class="nixie-base"></span></div>
+          <div class="nixie-colon"><span></span><span></span></div>
+          <div class="nixie-tube"><span class="nixie-ghost">8</span><span class="nixie-digit" data-nx="2">0</span><span class="nixie-base"></span></div>
+          <div class="nixie-tube"><span class="nixie-ghost">8</span><span class="nixie-digit" data-nx="3">0</span><span class="nixie-base"></span></div>
+        </div>
+
+        <div class="fuel-row" aria-hidden="true">
+          <span>FUEL</span>
+          <div class="fuel-bars" data-blocks>
+            {fuelSegs.map((i) => (
+              <span class="fuel-seg is-filled" data-block={String(i)}></span>
+            ))}
+          </div>
+          <span data-percent>0%</span>
+        </div>
+      </div>
+
+      <div class="nx-deck">
+        <div class="nx-left">
+          <div class="nx-phases" role="group" aria-label="计时阶段">
+            <button type="button" class="nx-phase-btn is-active" data-phase="focus">01 专注</button>
+            <button type="button" class="nx-phase-btn" data-phase="short">02 小憩</button>
+            <button type="button" class="nx-phase-btn" data-phase="long">03 长休</button>
+          </div>
+
+          <div class="nx-params">
+            <div class="nx-cell">
+              <span>FOCUS / MIN</span>
+              <div class="nx-step">
+                <button type="button" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+                <input type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+                <button type="button" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+              </div>
+            </div>
+            <div class="nx-cell">
+              <span>SHORT / MIN</span>
+              <div class="nx-step">
+                <button type="button" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+                <input type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+                <button type="button" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+              </div>
+            </div>
+            <div class="nx-cell">
+              <span>LONG / MIN</span>
+              <div class="nx-step">
+                <button type="button" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+                <input type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+                <button type="button" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+              </div>
+            </div>
+            <div class="nx-cell">
+              <span>AUDIO</span>
+              <label class="nx-snd">
+                <strong data-sound-label>ON</strong>
+                <input type="checkbox" data-sound checked aria-label="提示音开关" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="nx-actions">
+          <button type="button" class="nx-btn" data-reset>重置</button>
+          <button type="button" class="nx-btn nx-btn-ignite" data-toggle aria-pressed="false">
+            <span data-toggle-label>开始</span>
+          </button>
+          <button type="button" class="nx-btn" data-skip>跳过</button>
+        </div>
+      </div>
+
+      <div class="hazard-bar" aria-hidden="true"></div>
+    </main>
+
+    <div class="nx-extras">
+      <TimerExtras placeholder="输入本次指令代号（同步到 MISSION 铭牌）" />
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) {
+      const digits = [0, 1, 2, 3].map((i) => root.querySelector<HTMLElement>(`[data-nx="${i}"]`));
+      mountPomodoro(root, 'pomodoro:settings:nixie', {
+        soundProfile: 'nixie',
+        onState({ formatted }) {
+          const [minPart, secPart] = formatted.split(':');
+          const m = minPart.padStart(2, '0');
+          const s = secPart.padStart(2, '0');
+          const tokens = m.length > 2 ? [m.slice(0, -1), m.slice(-1), s[0], s[1]] : [m[0], m[1], s[0], s[1]];
+          digits.forEach((el, i) => {
+            if (el) el.textContent = tokens[i] ?? '0';
+          });
+        },
+      });
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/vinyl.css';
+---
+
+<BaseLayout
+  title="胡桃木黑胶机 · VINYL 33"
+  description="暖胡桃木纹黑胶唱片机番茄钟：黑胶唱片实时旋转、香槟金唱臂随进度滑向内圈，适配手机、平板与桌面。"
+  bodyClass="theme-vinyl"
+>
+  <div class="vn-stage" data-pomodoro data-phase="focus" data-running="false" data-paused="false">
+    <header class="vn-top">
+      <a class="vn-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="vn-spec">33⅓ RPM · Analog Timer</span>
+    </header>
+
+    <main class="turntable" aria-label="胡桃木黑胶唱片机番茄时钟">
+      <section class="platter-wrap" aria-hidden="true">
+        <div class="platter-rim">
+          <div class="lp-disc">
+            <div class="lp-label">
+              <span class="lp-side">SIDE A</span>
+              <span class="lp-task" data-task-display data-task-empty="FOCUS LP">FOCUS LP</span>
+            </div>
+            <span class="lp-spindle"></span>
+          </div>
+        </div>
+
+        <div class="tonearm-pivot">
+          <div class="tonearm-shaft">
+            <div class="arm-bar"></div>
+            <div class="arm-head"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vn-deck">
+        <div class="vn-readout">
+          <span class="vn-time" data-time>25:00</span>
+          <div class="vn-status">
+            <span class="vn-phase-tag" data-phase-label>专注</span>
+            <span class="vn-sub" data-state-text>准备就绪</span>
+          </div>
+        </div>
+
+        <div class="vn-prog-row" aria-hidden="true">
+          <span data-percent>0%</span>
+          <div class="vn-track"><div class="vn-fill"></div></div>
+          <span data-total-label>25:00</span>
+        </div>
+
+        <div class="vn-phases" role="group" aria-label="计时阶段">
+          <button type="button" class="vn-phase-btn is-active" data-phase="focus">A · 专注</button>
+          <button type="button" class="vn-phase-btn" data-phase="short">B · 小憩</button>
+          <button type="button" class="vn-phase-btn" data-phase="long">C · 长休</button>
+        </div>
+
+        <div class="vn-actions">
+          <button type="button" class="vn-btn" data-reset>重置</button>
+          <button type="button" class="vn-btn vn-btn-play" data-toggle aria-pressed="false">
+            <span data-toggle-label>开始</span>
+          </button>
+          <button type="button" class="vn-btn" data-skip>跳过</button>
+        </div>
+
+        <div class="vn-settings">
+          <div class="vn-cell">
+            <span>专注</span>
+            <div class="vn-step">
+              <button type="button" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+              <input type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+              <button type="button" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+            </div>
+          </div>
+          <div class="vn-cell">
+            <span>小憩</span>
+            <div class="vn-step">
+              <button type="button" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+              <input type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+              <button type="button" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+            </div>
+          </div>
+          <div class="vn-cell">
+            <span>长休</span>
+            <div class="vn-step">
+              <button type="button" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+              <input type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+              <button type="button" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vn-foot-line">
+          <label>
+            <input type="checkbox" data-sound checked />
+            <span>唱针与和弦音效</span>
+          </label>
+          <div class="vn-dots" data-cycle-dots aria-label="本轮已完成">
+            <span class="vn-dot" data-cycle-dot></span>
+            <span class="vn-dot" data-cycle-dot></span>
+            <span class="vn-dot" data-cycle-dot></span>
+            <span class="vn-dot" data-cycle-dot></span>
+          </div>
+          <span><b data-completed>0</b> 面</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="vn-extras">
+      <TimerExtras placeholder="填写本张唱片曲名（印在中心圆标）" />
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) mountPomodoro(root, 'pomodoro:settings:vinyl', { soundProfile: 'vinyl' });
+  </script>
+</BaseLayout>

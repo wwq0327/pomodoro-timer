@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/riso.css';
+
+const tickAngles = Array.from({ length: 60 }, (_, i) => i * 6);
+---
+
+<BaseLayout
+  title="波普番茄 · TOMATO CLUB"
+  description="孔版印刷风格的波普番茄钟：可旋转番茄刻度盘、集章卡与撞色主题切换，适配手机、平板与桌面。"
+  bodyClass="theme-riso"
+>
+  <div class="riso-page" data-pomodoro data-phase="focus" data-running="false">
+    <div class="riso-ticker" aria-hidden="true">
+      <div class="riso-ticker-track">
+        <span>TOMATO CLUB · 番茄时钟</span>
+        <span>★ FOCUS IN COLOR</span>
+        <span>RISO EDITION VOL. 01</span>
+        <span>每四颗番茄解锁一次长休息</span>
+        <span>TOMATO CLUB · 番茄时钟</span>
+        <span>★ FOCUS IN COLOR</span>
+        <span>RISO EDITION VOL. 01</span>
+        <span>每四颗番茄解锁一次长休息</span>
+      </div>
+    </div>
+
+    <div class="riso-wrap">
+      <header class="riso-nav">
+        <a class="riso-brand" href={withBase('/')}>
+          <span class="riso-brand-dot" aria-hidden="true"></span>
+          <span>← 番茄百货</span>
+        </a>
+        <div class="riso-status-pill" aria-live="polite">
+          <i class="riso-status-dot" aria-hidden="true"></i>
+          <span data-state-text>准备就绪</span>
+        </div>
+      </header>
+
+      <main class="riso-grid">
+        <section class="riso-poster" aria-label="番茄计时表盘">
+          <div class="riso-poster-head">
+            <div>
+              <span class="riso-kicker">TOMATO CLUB</span>
+              <h1 class="riso-title">波普番茄</h1>
+            </div>
+            <span class="riso-edition">NO. <b data-completed>0</b></span>
+          </div>
+
+          <div class="riso-dial-stage">
+            <svg class="riso-leaf-crown" viewBox="0 0 120 56" aria-hidden="true">
+              <path
+                d="M60 46 C42 48, 22 38, 12 22 C28 18, 44 24, 54 34 C54 20, 56 10, 60 4 C64 10, 66 20, 66 34 C76 24, 92 18, 108 22 C98 38, 78 48, 60 46 Z"
+                fill="#14965b"
+                stroke="#0e1748"
+                stroke-width="6"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="riso-dial">
+              <div class="riso-wedge" aria-hidden="true"></div>
+
+              <svg class="riso-ticks" viewBox="0 0 200 200" aria-hidden="true">
+                {tickAngles.map((deg, idx) => {
+                  const major = idx % 5 === 0;
+                  return (
+                    <line
+                      x1="100"
+                      y1={major ? '3' : '5'}
+                      x2="100"
+                      y2={major ? '16' : '11'}
+                      stroke="#0e1748"
+                      stroke-width={major ? '3.2' : '1.6'}
+                      stroke-linecap="round"
+                      transform={`rotate(${deg} 100 100)`}
+                    />
+                  );
+                })}
+              </svg>
+
+              <div class="riso-pointer-wrap" aria-hidden="true">
+                <div class="riso-pointer"></div>
+              </div>
+
+              <div class="riso-face">
+                <span class="riso-phase-chip" data-phase-label>专注</span>
+                <div class="riso-time" data-time>25:00</div>
+                <span class="riso-total-meta">共 <span data-total-label>25:00</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="riso-poster-foot">
+            <span>一轮 4 颗 · 本轮进度 <b data-cycle-count>0/4</b></span>
+            <span class="riso-pct" data-percent>0%</span>
+          </div>
+        </section>
+
+        <section class="riso-console" aria-label="计时控制与设置">
+          <div class="riso-panel">
+            <div class="riso-panel-label">
+              <span>01 · 切换模式</span>
+              <span>MODE</span>
+            </div>
+            <div class="riso-phases" role="group" aria-label="计时阶段">
+              <button type="button" class="riso-phase-btn is-active" data-phase="focus">
+                <span>专注</span>
+                <small>FOCUS</small>
+              </button>
+              <button type="button" class="riso-phase-btn" data-phase="short">
+                <span>小憩</span>
+                <small>SHORT</small>
+              </button>
+              <button type="button" class="riso-phase-btn" data-phase="long">
+                <span>长休</span>
+                <small>LONG</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="riso-panel">
+            <div class="riso-panel-label">
+              <span>02 · 操作面板</span>
+              <span>CTRL</span>
+            </div>
+            <div class="riso-actions">
+              <button type="button" class="riso-btn" data-reset>重置</button>
+              <button type="button" class="riso-btn riso-btn-main" data-toggle aria-pressed="false">
+                <span data-toggle-label>开始</span>
+              </button>
+              <button type="button" class="riso-btn" data-skip>跳过</button>
+            </div>
+          </div>
+
+          <div class="riso-panel">
+            <div class="riso-panel-label">
+              <span>03 · 本轮集章卡</span>
+              <span>STAMP CARD</span>
+            </div>
+            <div class="riso-stamps" data-cycle-dots aria-label="本轮已完成番茄">
+              {[1, 2, 3, 4].map((slot) => (
+                <div class="riso-stamp-slot" data-cycle-dot data-slot={`0${slot}`} aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="36" r="20" fill="#f03d26" stroke="#0e1748" stroke-width="4" />
+                    <path
+                      d="M32 18 C24 18 18 14 16 8 C23 9 28 12 32 16 C36 12 41 9 48 8 C46 14 40 18 32 18Z"
+                      fill="#14965b"
+                      stroke="#0e1748"
+                      stroke-width="3.5"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="24" cy="32" r="4" fill="#fffaf0" opacity="0.7" />
+                  </svg>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="riso-panel">
+            <div class="riso-panel-label">
+              <span>04 · 自定义时长（分钟）</span>
+              <span>TIMER</span>
+            </div>
+            <div class="riso-settings">
+              <div class="riso-stepper">
+                <span class="riso-stepper-name">专注</span>
+                <div class="riso-stepper-ctrl">
+                  <button type="button" class="riso-step-btn" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+                  <input class="riso-step-input" type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" aria-label="专注分钟数" />
+                  <button type="button" class="riso-step-btn" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+                </div>
+              </div>
+
+              <div class="riso-stepper">
+                <span class="riso-stepper-name">小憩</span>
+                <div class="riso-stepper-ctrl">
+                  <button type="button" class="riso-step-btn" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+                  <input class="riso-step-input" type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" aria-label="小憩分钟数" />
+                  <button type="button" class="riso-step-btn" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+                </div>
+              </div>
+
+              <div class="riso-stepper">
+                <span class="riso-stepper-name">长休</span>
+                <div class="riso-stepper-ctrl">
+                  <button type="button" class="riso-step-btn" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+                  <input class="riso-step-input" type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" aria-label="长休分钟数" />
+                  <button type="button" class="riso-step-btn" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="riso-sound-row">
+              <label class="riso-sound-toggle">
+                <input type="checkbox" data-sound checked />
+                <span>结束提示音</span>
+              </label>
+              <span class="riso-key-hint">按空格键开始 / 暂停</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="riso-extras">
+        <TimerExtras placeholder="贴一张今日专注便签（如：改稿、看书）" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) mountPomodoro(root, 'pomodoro:settings:riso', { soundProfile: 'riso' });
+  </script>
+</BaseLayout>

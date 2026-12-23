@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/pocket.css';
+
+const lcdBlocks = Array.from({ length: 16 }, (_, i) => i);
+---
+
+<BaseLayout
+  title="像素掌机 · POCKET 98"
+  description="复古点阵掌机风格的番茄钟：SVG 像素点阵数字、会动的像素小番茄与实体按键，适配手机、平板与桌面。"
+  bodyClass="theme-pocket"
+>
+  <div class="pocket-stage" data-pomodoro data-phase="focus" data-running="false" data-paused="false">
+    <header class="pocket-top">
+      <a class="pocket-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="pocket-tag">TOMATO BOY · POCKET 98</span>
+    </header>
+
+    <div class="pocket-layout">
+      <main class="handheld" aria-label="像素掌机番茄时钟">
+        <div class="handheld-groove" aria-hidden="true">
+          <span>◄ OFF · ON ►</span>
+          <span>STEREO</span>
+        </div>
+
+        <section class="screen-bezel">
+          <div class="bezel-top-line" aria-hidden="true">
+            <span class="bezel-stripes"></span>
+            <span class="bezel-label">DOT MATRIX WITH SOUND</span>
+            <span class="bezel-stripes"></span>
+          </div>
+
+          <div class="power-led-wrap" aria-hidden="true">
+            <span class="power-led"></span>
+            <span class="power-txt">PWR</span>
+          </div>
+
+          <div class="lcd-glass">
+            <div class="lcd-hud">
+              <span class="lcd-hud-mode" data-phase-label>专注</span>
+              <span>DONE:<b data-completed>0</b></span>
+              <span data-state-code>READY</span>
+            </div>
+
+            <div class="lcd-body">
+              <div class="mascot-row">
+                <div class="mascot-box" aria-hidden="true">
+                  <svg class="mascot-svg" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                    <!-- 叶子 -->
+                    <rect x="5" y="1" width="2" height="2" fill="currentColor" />
+                    <rect x="3" y="2" width="2" height="1" fill="currentColor" />
+                    <rect x="7" y="2" width="2" height="1" fill="currentColor" />
+                    <!-- 身体外框 -->
+                    <rect x="3" y="3" width="6" height="1" fill="currentColor" />
+                    <rect x="2" y="4" width="1" height="5" fill="currentColor" />
+                    <rect x="9" y="4" width="1" height="5" fill="currentColor" />
+                    <rect x="3" y="9" width="6" height="1" fill="currentColor" />
+                    <!-- 小脚 -->
+                    <rect x="3" y="10" width="2" height="1" fill="currentColor" />
+                    <rect x="7" y="10" width="2" height="1" fill="currentColor" />
+                    <!-- 待机/休息 笑眼 -->
+                    <g class="mascot-eyes-happy">
+                      <rect x="4" y="6" width="1" height="1" fill="currentColor" />
+                      <rect x="7" y="6" width="1" height="1" fill="currentColor" />
+                      <rect x="5" y="7" width="2" height="1" fill="currentColor" />
+                    </g>
+                    <!-- 专注 认真眉眼 -->
+                    <g class="mascot-eyes-focus">
+                      <rect x="3" y="5" width="2" height="1" fill="currentColor" />
+                      <rect x="7" y="5" width="2" height="1" fill="currentColor" />
+                      <rect x="4" y="6" width="1" height="1" fill="currentColor" />
+                      <rect x="7" y="6" width="1" height="1" fill="currentColor" />
+                      <rect x="5" y="8" width="2" height="1" fill="currentColor" />
+                    </g>
+                    <!-- 专注闪烁火花 -->
+                    <g class="mascot-spark">
+                      <rect x="10" y="1" width="1" height="2" fill="currentColor" />
+                      <rect x="11" y="2" width="1" height="1" fill="currentColor" />
+                    </g>
+                    <!-- 休息 Zzz -->
+                    <g class="mascot-zzz">
+                      <rect x="9" y="0" width="3" height="1" fill="currentColor" />
+                      <rect x="10" y="1" width="1" height="1" fill="currentColor" />
+                      <rect x="9" y="2" width="3" height="1" fill="currentColor" />
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="lcd-bubble" aria-live="polite">
+                  <span data-state-text>准备就绪</span>
+                  <span class="lcd-bubble-sub">TOTAL <span data-total-label>25:00</span> · <span data-cycle-count>0/4</span></span>
+                </div>
+              </div>
+
+              <span class="sr-only" data-time>25:00</span>
+
+              <div class="dot-matrix-wrap" aria-hidden="true">
+                <svg class="dot-matrix-svg" viewBox="0 0 116 32" data-dot-matrix></svg>
+              </div>
+            </div>
+
+            <div class="lcd-bar-wrap" aria-hidden="true">
+              <div class="lcd-bar" data-blocks>
+                {lcdBlocks.map((b) => (
+                  <span class="lcd-seg is-filled" data-block={String(b)}></span>
+                ))}
+              </div>
+              <span class="lcd-pct" data-percent>0%</span>
+            </div>
+
+            <div class="lcd-foot" aria-hidden="true">
+              <span>CYCLE</span>
+              <div class="lcd-dots" data-cycle-dots>
+                <span class="lcd-pip" data-cycle-dot></span>
+                <span class="lcd-pip" data-cycle-dot></span>
+                <span class="lcd-pip" data-cycle-dot></span>
+                <span class="lcd-pip" data-cycle-dot></span>
+              </div>
+              <span>SND:<b data-sound-label>ON</b></span>
+            </div>
+          </div>
+
+          <div class="bezel-brand" aria-hidden="true">
+            <strong>TOMATO BOY</strong>
+            <span>POCKET</span>
+          </div>
+        </section>
+
+        <div class="controls-deck">
+          <div class="dpad" aria-label="方向键：左右切换模式，上下调整当前时长">
+            <button type="button" class="dpad-arm dpad-up" data-dpad-up aria-label="当前模式加1分钟">▲</button>
+            <button type="button" class="dpad-arm dpad-down" data-dpad-down aria-label="当前模式减1分钟">▼</button>
+            <button type="button" class="dpad-arm dpad-left" data-dpad-left aria-label="上一模式">◄</button>
+            <button type="button" class="dpad-arm dpad-right" data-dpad-right aria-label="下一模式">►</button>
+            <span class="dpad-center" aria-hidden="true"></span>
+          </div>
+
+          <div class="ab-cluster">
+            <div class="ab-wrap">
+              <button type="button" class="ab-btn ab-btn-b" data-skip aria-label="跳过当前阶段">跳过</button>
+              <span class="ab-label">B</span>
+            </div>
+            <div class="ab-wrap">
+              <button type="button" class="ab-btn ab-btn-a" data-toggle aria-pressed="false">
+                <span data-toggle-label>开始</span>
+              </button>
+              <span class="ab-label">A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="handheld-bottom">
+          <div class="pill-keys">
+            <div class="rubber-wrap">
+              <button type="button" class="rubber-btn" data-reset aria-label="重置计时"></button>
+              <span class="rubber-label">RESET</span>
+            </div>
+            <div class="rubber-wrap">
+              <button type="button" class="rubber-btn" data-sound-btn aria-label="切换提示音"></button>
+              <span class="rubber-label">SOUND</span>
+            </div>
+          </div>
+
+          <div class="speaker" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </main>
+
+      <aside class="cartridge" aria-label="卡带时长设置">
+        <div class="cart-ribs" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="cart-sticker">
+          <div class="cart-head">
+            <strong>时长卡带 · GAME PAK</strong>
+            <span class="cart-badge">SAVE</span>
+          </div>
+
+          <div class="cart-modes" role="group" aria-label="计时阶段">
+            <button type="button" class="cart-mode-btn is-active" data-phase="focus">专注</button>
+            <button type="button" class="cart-mode-btn" data-phase="short">小憩</button>
+            <button type="button" class="cart-mode-btn" data-phase="long">长休</button>
+          </div>
+
+          <div class="cart-rows">
+            <div class="cart-row">
+              <span class="cart-row-name">专注分钟</span>
+              <div class="cart-step">
+                <button type="button" class="cart-step-btn" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+                <input class="cart-input" type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" aria-label="专注分钟数" />
+                <button type="button" class="cart-step-btn" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+              </div>
+            </div>
+
+            <div class="cart-row">
+              <span class="cart-row-name">小憩分钟</span>
+              <div class="cart-step">
+                <button type="button" class="cart-step-btn" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+                <input class="cart-input" type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" aria-label="小憩分钟数" />
+                <button type="button" class="cart-step-btn" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+              </div>
+            </div>
+
+            <div class="cart-row">
+              <span class="cart-row-name">长休分钟</span>
+              <div class="cart-step">
+                <button type="button" class="cart-step-btn" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+                <input class="cart-input" type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" aria-label="长休分钟数" />
+                <button type="button" class="cart-step-btn" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-sound">
+            <label>
+              <input type="checkbox" data-sound checked />
+              <span>结束提示音</span>
+            </label>
+            <span data-sound-hint>BEEP</span>
+          </div>
+        </div>
+
+        <p class="cart-tip">
+          十字键左右切模式、上下调时长 · 按空格键开始或暂停<br />
+          设置自动保存在本机，刷新不丢失
+        </p>
+      </aside>
+    </div>
+
+    <div class="pocket-extras">
+      <TimerExtras placeholder="给这一关起个名字（可选）" />
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+    import type { Phase } from '../../scripts/pomodoro';
+
+    const GLYPHS: Record<string, string[]> = {
+      '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+      '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+      '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+      '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+      '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+      '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+      '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+      '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+      '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+      '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+      ':': ['00', '00', '11', '00', '11', '00', '00'],
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    const matrixSvg = root?.querySelector<SVGSVGElement>('[data-dot-matrix]');
+
+    let lastRenderedText = '';
+    const renderMatrix = (text: string, running: boolean, secOdd: boolean) => {
+      if (!matrixSvg) return;
+      const colonOn = !running || secOdd;
+      const key = `${text}|${colonOn ? 1 : 0}`;
+      if (key === lastRenderedText) return;
+      lastRenderedText = key;
+
+      const cell = 4;
+      const gap = 0.65;
+      const charGap = 3.2;
+      let cursorX = 0;
+
+      // 计算总宽度并动态更新 viewBox，兼容 100+ 分钟
+      const totalCols = text.split('').reduce((sum, ch, idx) => {
+        const w = (GLYPHS[ch]?.[0]?.length ?? 5) * cell;
+        return sum + w + (idx < text.length - 1 ? charGap : 0);
+      }, 0);
+      const totalH = 7 * cell;
+      matrixSvg.setAttribute('viewBox', `0 0 ${totalCols.toFixed(1)} ${totalH}`);
+
+      const frag = document.createDocumentFragment();
+      for (const ch of text) {
+        const pattern = GLYPHS[ch] ?? GLYPHS['0'];
+        const cols = pattern[0].length;
+        for (let r = 0; r < pattern.length; r += 1) {
+          for (let c = 0; c < cols; c += 1) {
+            const rect = document.createElementNS(SVG_NS, 'rect');
+            rect.setAttribute('x', (cursorX + c * cell).toFixed(2));
+            rect.setAttribute('y', (r * cell).toFixed(2));
+            rect.setAttribute('width', (cell - gap).toFixed(2));
+            rect.setAttribute('height', (cell - gap).toFixed(2));
+            rect.setAttribute('rx', '0.5');
+            const lit = pattern[r][c] === '1' && (ch !== ':' || colonOn);
+            rect.setAttribute('class', lit ? 'px-on' : 'px-off');
+            frag.appendChild(rect);
+          }
+        }
+        cursorX += cols * cell + charGap;
+      }
+      matrixSvg.replaceChildren(frag);
+    };
+
+    if (root) {
+      const pomodoro = mountPomodoro(root, 'pomodoro:settings:pocket', {
+        soundProfile: 'pocket',
+        onState({ state, formatted }) {
+          const sec = Math.max(0, Math.ceil(state.remainingMs / 1000));
+          renderMatrix(formatted, state.running, sec % 2 === 0);
+        },
+      });
+
+      const order: Phase[] = ['focus', 'short', 'long'];
+      root.querySelector('[data-dpad-left]')?.addEventListener('click', () => {
+        const idx = order.indexOf(pomodoro.snapshot().phase);
+        pomodoro.setPhase(order[(idx + order.length - 1) % order.length]);
+      });
+      root.querySelector('[data-dpad-right]')?.addEventListener('click', () => {
+        const idx = order.indexOf(pomodoro.snapshot().phase);
+        pomodoro.setPhase(order[(idx + 1) % order.length]);
+      });
+      const bumpCurrent = (delta: number) => {
+        const phase = pomodoro.snapshot().phase;
+        const current = pomodoro.getSettings()[phase];
+        if (phase === 'focus') pomodoro.updateSettings({ focus: current + delta });
+        else if (phase === 'short') pomodoro.updateSettings({ short: current + delta });
+        else pomodoro.updateSettings({ long: current + delta });
+        // 同步输入框
+        const input = root.querySelector<HTMLInputElement>(`[data-input-${phase}]`);
+        if (input) input.value = String(pomodoro.getSettings()[phase]);
+      };
+      root.querySelector('[data-dpad-up]')?.addEventListener('click', () => bumpCurrent(1));
+      root.querySelector('[data-dpad-down]')?.addEventListener('click', () => bumpCurrent(-1));
+
+      const soundHint = root.querySelector<HTMLElement>('[data-sound-hint]');
+      const soundBox = root.querySelector<HTMLInputElement>('[data-sound]');
+      const syncHint = () => {
+        if (soundHint && soundBox) soundHint.textContent = soundBox.checked ? 'BEEP' : 'MUTE';
+      };
+      soundBox?.addEventListener('change', syncHint);
+      syncHint();
+
+      root.querySelector('[data-sound-btn]')?.addEventListener('click', () => {
+        if (soundBox) {
+          soundBox.checked = !soundBox.checked;
+          soundBox.dispatchEvent(new Event('change'));
+        }
+      });
+    }
+  </script>
+</BaseLayout>

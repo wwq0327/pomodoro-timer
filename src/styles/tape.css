@@ -1,0 +1,581 @@
+/* ── 磁带随身听 / WALKMAN 82 ── */
+
+.theme-tape {
+  --bg: #d9e0ea;
+  --grid: rgba(24, 52, 110, 0.08);
+  --blue: #1e4ca1;
+  --blue-hi: #2f64c4;
+  --blue-lo: #12316e;
+  --silver: #d4dae2;
+  --silver-lo: #98a2b0;
+  --orange: #f25c1c;
+  --orange-lo: #ad3907;
+  --amber: #f7b32b;
+  --ink: #12213d;
+
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.65), transparent 65%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  color: var(--ink);
+  font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.theme-tape:has([data-pomodoro][data-phase='short']) {
+  --orange: #18a57a;
+  --orange-lo: #0d6e50;
+}
+
+.theme-tape:has([data-pomodoro][data-phase='long']) {
+  --orange: #e69d12;
+  --orange-lo: #9c6704;
+}
+
+.tape-stage {
+  --progress: 0;
+  --remaining: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 22px);
+  padding: clamp(14px, 2.6vw, 28px) clamp(12px, 3vw, 24px) max(22px, env(safe-area-inset-bottom));
+}
+
+.tape-topbar {
+  width: min(760px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tape-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(18, 33, 61, 0.25);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tape-spec {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(18, 33, 61, 0.65);
+}
+
+/* 随身听主机外壳 */
+.walkman {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid #0e2452;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    0 26px 48px -18px rgba(14, 30, 68, 0.48),
+    0 8px 0 #102a60;
+}
+
+/* 左侧拉丝银边框条 */
+.wm-silver {
+  background: linear-gradient(90deg, #e5eaf0 0%, var(--silver) 55%, var(--silver-lo) 100%);
+  border-right: 2px solid #7d8796;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: #182b4d;
+}
+
+.wm-vert {
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.wm-led-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-batt {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3d1d1d;
+  border: 1.5px solid rgba(0, 0, 0, 0.35);
+}
+
+.tape-stage[data-running='true'] .wm-batt {
+  background: #ff3b30;
+  box-shadow: 0 0 10px #ff3b30;
+}
+
+.wm-batt-lbl {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+/* 右侧宝蓝主体 */
+.wm-body {
+  background: linear-gradient(165deg, var(--blue-hi) 0%, var(--blue) 45%, var(--blue-lo) 100%);
+  padding: clamp(16px, 2.8vw, 26px);
+  color: #eef3fc;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wm-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.wm-brand strong {
+  font-size: clamp(18px, 2.6vw, 24px);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  font-style: italic;
+}
+
+.wm-brand span {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(238, 243, 252, 0.72);
+}
+
+/* 数显计米器 */
+.wm-counter-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: #0d1629;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.wm-time {
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 800;
+  color: #ffd369;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-phase-pill {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* 透明卡带舱 */
+.cassette-window {
+  background: linear-gradient(180deg, #101724 0%, #1c2435 100%);
+  border-radius: 14px;
+  padding: clamp(12px, 2vw, 18px);
+  border: 3px solid #96a4ba;
+  box-shadow: inset 0 6px 16px rgba(0, 0, 0, 0.75);
+}
+
+.cassette {
+  position: relative;
+  background: linear-gradient(180deg, #f3ede0 0%, #e4dccb 100%);
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+  color: #1c2433;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cass-stripe {
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--orange) 0 45%, #ffd24c 45% 70%, #1e4ca1 70% 100%);
+}
+
+.cass-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid rgba(28, 36, 51, 0.2);
+}
+
+.cass-side {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+}
+
+.cass-task {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cass-len {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(28, 36, 51, 0.65);
+}
+
+/* 双卷轴透明视窗 */
+.reel-bay {
+  position: relative;
+  background: #2b2016;
+  border-radius: 12px;
+  padding: 14px 20px;
+  border: 2px solid #141922;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+}
+
+/* 玻璃斜反光 */
+.reel-bay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%, rgba(255, 255, 255, 0.08) 60%, transparent 80%);
+  pointer-events: none;
+}
+
+.reel-slot {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+/* 磁带卷盘厚度（随进度动态消长） */
+.tape-pancake {
+  position: absolute;
+  width: clamp(68px, 14vw, 108px);
+  height: clamp(68px, 14vw, 108px);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #382214 0 2px, #21120a 2px 4px);
+  border: 2px solid #120905;
+  transition: transform 0.25s linear;
+}
+
+.pancake-left {
+  transform: scale(calc(0.58 + var(--remaining) * 0.44));
+}
+
+.pancake-right {
+  transform: scale(calc(0.58 + var(--progress) * 0.44));
+}
+
+.reel-gear {
+  position: relative;
+  z-index: 2;
+  width: clamp(44px, 9vw, 62px);
+  height: clamp(44px, 9vw, 62px);
+  animation: tape-spin 2.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.tape-stage[data-running='true'] .reel-gear {
+  animation-play-state: running;
+}
+
+@keyframes tape-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reel-window-mid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.wm-pct {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #f7c768;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-prog-track {
+  width: 72px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.wm-prog-fill {
+  height: 100%;
+  width: calc(var(--progress) * 100%);
+  background: var(--orange);
+  transition: width 0.2s linear;
+}
+
+/* 磁带底部梯形孔 */
+.cass-feet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22%;
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  color: rgba(28, 36, 51, 0.45);
+}
+
+/* 模式选择栏 */
+.wm-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wm-mode-btn {
+  min-height: 44px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 9px;
+  background: rgba(12, 26, 58, 0.5);
+  color: rgba(238, 243, 252, 0.78);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wm-mode-btn.is-active {
+  background: #f4f7fc;
+  color: #13316d;
+  border-color: #fff;
+}
+
+/* 机械实体走带按键 */
+.wm-keys {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 10px;
+}
+
+.mech-key {
+  min-height: 58px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #e7edf5 0%, #c1cad6 100%);
+  color: #15284c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #737e8f, 0 8px 14px rgba(0, 0, 0, 0.32);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.mech-key small {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.mech-key:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #737e8f;
+}
+
+.mech-play {
+  background: linear-gradient(180deg, #ff7e42 0%, var(--orange) 100%);
+  color: #fff;
+  font-size: 17px;
+  box-shadow: 0 6px 0 var(--orange-lo), 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.tape-stage[data-running='true'] .mech-play {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--orange-lo);
+}
+
+/* 参数条 */
+.wm-settings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wm-cell {
+  padding: 7px 9px;
+  background: rgba(11, 24, 52, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wm-cell span {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(238, 243, 252, 0.68);
+}
+
+.wm-step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.wm-step-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wm-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.wm-input::-webkit-outer-spin-button,
+.wm-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.wm-sound-lbl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  cursor: pointer;
+}
+
+.wm-sound-lbl input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+.tape-extras {
+  width: min(760px, 100%);
+  --tx-bg: rgba(255, 255, 255, 0.8);
+  --tx-ink: #12213d;
+  --tx-muted: rgba(18, 33, 61, 0.68);
+  --tx-border: rgba(18, 33, 61, 0.22);
+  --tx-accent: #1e4ca1;
+}
+
+@media (max-width: 680px) {
+  .walkman {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wm-silver {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 2px solid #7d8796;
+    padding: 10px 16px;
+  }
+
+  .wm-vert {
+    writing-mode: horizontal-tb;
+    font-size: 11px;
+  }
+
+  .wm-led-col {
+    flex-direction: row;
+  }
+
+  .wm-settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wm-step-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 440px) {
+  .wm-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reel-bay {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+
+  .wm-prog-track {
+    width: 52px;
+  }
+}

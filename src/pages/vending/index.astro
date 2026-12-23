@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/vending.css';
+---
+
+<BaseLayout
+  title="街角贩卖机 · CAN 120"
+  description="日式晴空蓝自动贩卖机番茄钟：饮料罐液位随时间下降并冒出气泡，完成一轮掉落纪念易拉罐，适配手机、平板与桌面。"
+  bodyClass="theme-vending"
+>
+  <div class="vm-stage" data-pomodoro data-phase="focus" data-running="false">
+    <header class="vm-top">
+      <a class="vm-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="vm-price">¥120 · COLD &amp; HOT</span>
+    </header>
+
+    <main class="vending" aria-label="自动贩卖机番茄时钟">
+      <section class="vm-window">
+        <div class="vm-banner">
+          <span class="vm-logo">TOMATO DRINK</span>
+          <span class="vm-badge" data-phase-label>专注</span>
+        </div>
+
+        <div class="can-stage">
+          <div class="can-body" aria-hidden="true">
+            <div class="can-rim"></div>
+            <div class="can-liquid">
+              <span class="bubble b1"></span>
+              <span class="bubble b2"></span>
+              <span class="bubble b3"></span>
+            </div>
+            <div class="can-label">
+              <span class="can-flavor" data-flavor>番茄浓汁</span>
+              <span class="can-task" data-task-display data-task-empty="冰镇专注">冰镇专注</span>
+              <span class="can-pct" data-percent>0%</span>
+            </div>
+            <div class="can-shine"></div>
+          </div>
+
+          <div class="vm-readout">
+            <span class="vm-time" data-time>25:00</span>
+            <span class="vm-sub" data-state-text>准备就绪</span>
+            <span class="vm-sub">总长 <b data-total-label>25:00</b> · 已掉 <b data-completed>0</b> 罐</span>
+          </div>
+        </div>
+
+        <div class="vm-tray">
+          <span class="vm-tray-lbl">PICKUP · <b data-cycle-count>0/4</b></span>
+          <div class="vm-cans" data-cycle-dots aria-hidden="true">
+            <span class="mini-can" data-cycle-dot></span>
+            <span class="mini-can" data-cycle-dot></span>
+            <span class="mini-can" data-cycle-dot></span>
+            <span class="mini-can" data-cycle-dot></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vm-panel">
+        <div class="vm-drink-btns" role="group" aria-label="选择饮品阶段">
+          <button type="button" class="drink-btn is-active" data-phase="focus">
+            <span class="drink-info"><i class="drink-dot d-red"></i>专注 · 番茄浓汁</span>
+            <span class="drink-led">HOT/COLD</span>
+          </button>
+          <button type="button" class="drink-btn" data-phase="short">
+            <span class="drink-info"><i class="drink-dot d-teal"></i>小憩 · 苏打气泡</span>
+            <span class="drink-led">CHILL</span>
+          </button>
+          <button type="button" class="drink-btn" data-phase="long">
+            <span class="drink-info"><i class="drink-dot d-green"></i>长休 · 热抹茶饮</span>
+            <span class="drink-led">WARM</span>
+          </button>
+        </div>
+
+        <div class="vm-actions">
+          <button type="button" class="vm-act" data-reset>重置</button>
+          <button type="button" class="vm-act vm-act-main" data-toggle aria-pressed="false">
+            <span data-toggle-label>开始</span>
+          </button>
+          <button type="button" class="vm-act" data-skip>跳过</button>
+        </div>
+
+        <div class="vm-settings">
+          <div class="vm-cell">
+            <span>专注</span>
+            <div class="vm-step">
+              <button type="button" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+              <input type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+              <button type="button" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+            </div>
+          </div>
+          <div class="vm-cell">
+            <span>小憩</span>
+            <div class="vm-step">
+              <button type="button" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+              <input type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+              <button type="button" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+            </div>
+          </div>
+          <div class="vm-cell">
+            <span>长休</span>
+            <div class="vm-step">
+              <button type="button" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+              <input type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+              <button type="button" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+            </div>
+          </div>
+          <div class="vm-sound-line">
+            <label>
+              <input type="checkbox" data-sound checked />
+              <span>投币与落罐音效</span>
+            </label>
+            <span data-sound-label>ON</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="vm-extras">
+      <TimerExtras placeholder="给这罐饮料贴个口味标签（同步印罐身）" />
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) {
+      const flavorEl = root.querySelector<HTMLElement>('[data-flavor]');
+      const MAP = { focus: '番茄浓汁', short: '苏打气泡', long: '热抹茶饮' } as const;
+      mountPomodoro(root, 'pomodoro:settings:vending', {
+        soundProfile: 'vending',
+        onState({ state }) {
+          if (flavorEl) flavorEl.textContent = MAP[state.phase];
+        },
+      });
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,830 @@
+/* ── 波普番茄 / RISO TOMATO CLUB ── */
+
+.theme-riso {
+  --paper: #f7efe0;
+  --ink: #0e1748;
+  --primary: #f03d26;
+  --accent: #1a3af0;
+  --pop: #ffd83b;
+  --leaf: #14965b;
+  --dot: rgba(26, 58, 240, 0.14);
+  --card: #fffaf0;
+  --shadow: #1a3af0;
+
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.5px, transparent 1.6px);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.35s ease;
+}
+
+.theme-riso:has([data-pomodoro][data-phase='short']) {
+  --paper: #edf6ee;
+  --primary: #0f966e;
+  --accent: #1a3af0;
+  --pop: #ffe047;
+  --dot: rgba(15, 150, 110, 0.15);
+  --shadow: #0e1748;
+}
+
+.theme-riso:has([data-pomodoro][data-phase='long']) {
+  --paper: #fff2d9;
+  --primary: #f26c16;
+  --accent: #521f99;
+  --pop: #20b486;
+  --dot: rgba(82, 31, 153, 0.14);
+  --shadow: #521f99;
+}
+
+.riso-page {
+  --progress: 0;
+  --remaining: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+/* 顶部滚动报头带 */
+.riso-ticker {
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+  background: var(--ink);
+  color: var(--pop);
+  padding: 7px 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.riso-ticker-track {
+  display: inline-flex;
+  gap: 28px;
+  padding-left: 16px;
+  animation: riso-scroll 26s linear infinite;
+}
+
+.riso-page[data-running='false'] .riso-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes riso-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 主容器 */
+.riso-wrap {
+  flex: 1;
+  width: min(1140px, 100% - 2rem);
+  margin: 0 auto;
+  padding: clamp(16px, 2.8vw, 32px) 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vw, 24px);
+}
+
+/* 顶栏 */
+.riso-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.riso-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.riso-brand:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.riso-brand:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.riso-brand-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--ink);
+}
+
+.riso-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--pop);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.riso-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.riso-page[data-running='true'] .riso-status-dot {
+  background: var(--primary);
+  animation: riso-pulse 1s steps(2, start) infinite;
+}
+
+@keyframes riso-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* 双栏海报网格 */
+.riso-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(18px, 3vw, 34px);
+  align-items: center;
+}
+
+/* 左侧：番茄表盘海报 */
+.riso-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 20px);
+  padding: clamp(20px, 3vw, 34px);
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+/* 角落装饰印花 */
+.riso-poster::before {
+  content: '';
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--pop);
+  border: 3px solid var(--ink);
+  pointer-events: none;
+}
+
+.riso-poster-head {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.riso-kicker {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  transform: rotate(-2deg);
+}
+
+.riso-title {
+  margin: 8px 0 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.riso-edition {
+  position: relative;
+  z-index: 1;
+  padding: 6px 10px;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 核心旋转番茄表盘 */
+.riso-dial-stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 4px auto;
+}
+
+.riso-leaf-crown {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28%;
+  height: auto;
+  z-index: 3;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+  transform-origin: center bottom;
+}
+
+.riso-page[data-running='true'] .riso-leaf-crown {
+  animation: riso-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes riso-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(3deg);
+  }
+}
+
+.riso-dial {
+  position: relative;
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.35s ease;
+}
+
+/* 余量扇形遮罩 */
+.riso-wedge {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background:
+    conic-gradient(
+      from 0deg,
+      var(--pop) 0 calc(var(--remaining) * 100%),
+      var(--card) calc(var(--remaining) * 100%) 100%
+    );
+}
+
+/* 刻度环 */
+.riso-ticks {
+  position: absolute;
+  inset: 10.5%;
+  width: 79%;
+  height: 79%;
+  pointer-events: none;
+}
+
+/* 实时指针 */
+.riso-pointer-wrap {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  transform: rotate(calc(var(--remaining) * 360deg));
+  pointer-events: none;
+}
+
+.riso-pointer {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 20px solid var(--ink);
+}
+
+/* 中心表盘读数 */
+.riso-face {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3.5px solid var(--ink);
+  box-shadow: inset 0 -5px 0 rgba(14, 23, 72, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.riso-phase-chip {
+  padding: 3px 12px;
+  background: var(--primary);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  transition: background-color 0.35s ease;
+}
+
+.riso-time {
+  font-size: clamp(2.6rem, 6.4vw, 4.1rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-shadow: 3px 3px 0 var(--pop);
+}
+
+.riso-total-meta {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(14, 23, 72, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+
+.riso-poster-foot {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2.5px dashed var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.riso-pct {
+  padding: 2px 8px;
+  background: var(--ink);
+  color: var(--pop);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 右侧控制台模块 */
+.riso-console {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 18px);
+}
+
+.riso-panel {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: clamp(14px, 2vw, 20px);
+}
+
+.riso-panel-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(14, 23, 72, 0.72);
+}
+
+/* 票据式阶段按钮 */
+.riso-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.riso-phase-btn {
+  min-height: 50px;
+  padding: 10px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+
+.riso-phase-btn small {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+  font-weight: 800;
+}
+
+.riso-phase-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.riso-phase-btn.is-active {
+  background: var(--accent);
+  color: #fff;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.riso-phase-btn.is-active small {
+  opacity: 0.9;
+}
+
+/* 主操作按钮组 */
+.riso-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 10px;
+}
+
+.riso-btn {
+  min-height: 58px;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+}
+
+.riso-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.riso-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.riso-btn-main {
+  background: var(--primary);
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.riso-page[data-running='true'] .riso-btn-main {
+  background: var(--pop);
+  color: var(--ink);
+}
+
+/* 集章卡 */
+.riso-stamps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.riso-stamp-slot {
+  height: clamp(66px, 9vw, 88px);
+  border-radius: 14px;
+  border: 2.5px dashed rgba(14, 23, 72, 0.35);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-style 0.2s ease;
+}
+
+.riso-stamp-slot::before {
+  content: attr(data-slot);
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(14, 23, 72, 0.26);
+}
+
+.riso-stamp-slot.is-lit {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--pop);
+  transform: rotate(-4deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.riso-stamp-slot.is-lit::before {
+  content: none;
+}
+
+.riso-stamp-slot svg {
+  display: none;
+  width: 68%;
+  height: 68%;
+}
+
+.riso-stamp-slot.is-lit svg {
+  display: block;
+}
+
+.riso-stamp-slot.is-current {
+  border-color: var(--primary);
+  background: #fff;
+  animation: riso-wiggle 1.6s ease-in-out infinite;
+}
+
+@keyframes riso-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* 时长调节器 */
+.riso-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.riso-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 8px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+}
+
+.riso-stepper-name {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.riso-stepper-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.riso-step-btn {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.riso-step-btn:active {
+  background: var(--pop);
+}
+
+.riso-step-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 900;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+.riso-step-input::-webkit-outer-spin-button,
+.riso-step-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.riso-sound-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 2px dashed rgba(14, 23, 72, 0.25);
+}
+
+.riso-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.riso-sound-toggle input {
+  appearance: none;
+  width: 44px;
+  height: 26px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.riso-sound-toggle input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.2s ease;
+}
+
+.riso-sound-toggle input:checked {
+  background: var(--leaf);
+}
+
+.riso-sound-toggle input:checked::after {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+.riso-key-hint {
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(14, 23, 72, 0.65);
+}
+
+.riso-page :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.riso-extras {
+  --tx-bg: var(--card);
+  --tx-ink: var(--ink);
+  --tx-muted: rgba(14, 23, 72, 0.72);
+  --tx-border: var(--ink);
+  --tx-border-w: 3px;
+  --tx-accent: var(--accent);
+  --tx-input-bg: var(--paper);
+  --tx-btn-bg: var(--pop);
+  --tx-radius: 18px;
+  --tx-shadow: 6px 6px 0 var(--ink);
+}
+
+/* 响应式：平板 */
+@media (max-width: 960px) {
+  .riso-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .riso-dial-stage {
+    width: min(74vw, 350px);
+  }
+
+  .riso-poster {
+    padding: 22px;
+  }
+}
+
+/* 响应式：手机 */
+@media (max-width: 560px) {
+  .riso-wrap {
+    width: calc(100% - 1.25rem);
+    padding: 12px 0 10px;
+    gap: 14px;
+  }
+
+  .riso-brand {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .riso-status-pill {
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+
+  .riso-poster {
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 var(--shadow);
+    padding: 16px;
+  }
+
+  .riso-dial-stage {
+    width: min(76vw, 290px);
+  }
+
+  .riso-time {
+    font-size: clamp(2.35rem, 11vw, 3.1rem);
+  }
+
+  .riso-panel {
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 14px;
+  }
+
+  .riso-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .riso-stepper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+
+  .riso-stepper-ctrl {
+    width: 126px;
+  }
+
+  .riso-step-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .riso-key-hint {
+    display: none;
+  }
+}

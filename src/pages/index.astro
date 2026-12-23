@@ -4,482 +4,621 @@ import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
-  title="番茄时钟 · 三种风格"
-  description="可自定义时长的在线番茄钟，提供纸本、山气、仪表三种设计风格，适配手机、平板与桌面。"
+  title="番茄百货 · 九宫格番茄钟"
+  description="九款性格鲜明、各带专属合成音效的实体风格番茄钟：波普番茄、机械翻页、像素掌机、磁带随身听、彩虹拍立得、辉光管指令舱、街角贩卖机、票根打印机、胡桃木黑胶机。"
+  bodyClass="shop-body"
 >
-  <main class="home">
-    <header class="home-top">
-      <span class="home-brand">番茄时钟</span>
-      <span class="home-note">Pomodoro — Three Ways</span>
+  <main class="shop">
+    <header class="shop-bar">
+      <div class="shop-logo">
+        <span class="shop-stamp" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20">
+            <circle cx="16" cy="18" r="10" fill="#f03d26" stroke="#141830" stroke-width="2.5" />
+            <path d="M16 9 C11 9 8 6 7 4 C11 4 14 6 16 8 C18 6 21 4 25 4 C24 6 21 9 16 9Z" fill="#14965b" stroke="#141830" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <strong>番茄百货</strong>
+      </div>
+      <div class="shop-right">
+        <span class="today-pill" data-home-today>今日 0 颗 · 0 分</span>
+        <span class="shop-tag">9 EDITIONS</span>
+      </div>
     </header>
 
-    <section class="intro">
-      <h1>三种风格，<br />同一段专注。</h1>
-      <p>
-        可自定义专注与小憩时长的在线番茄钟。挑一个顺眼的开始——手机上、平板上、电脑上都一样顺手。
-      </p>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-badge">POMODORO CLUB · 3 × 3</span>
+        <h1>九款小玩具，<br />把时间过出性格。</h1>
+        <p>
+          同样是番茄钟，没必要长一个样。九种真实器物与印刷质感，每款都有专属到点音效与按键反馈，支持防息屏、今日统计、专注便签与手机/平板/桌面全适配。
+        </p>
+      </div>
+      <div class="hero-sticker" aria-hidden="true">
+        <span>ALL LOCAL · 0 LOGIN</span>
+        <strong>9×</strong>
+        <span>COLLECTIBLE</span>
+      </div>
     </section>
 
-    <section class="grid" aria-label="风格版本">
-      <a class="card card-editorial" href={withBase('/editorial/')}>
-        <div class="shot shot-editorial" aria-hidden="true">
-          <div class="ed-top"><span>番茄时钟</span><span>Vol. 01</span></div>
-          <div class="ed-body">
-            <span class="ed-word">专注</span>
-            <span class="ed-num">25:00</span>
+    <section class="shelf" aria-label="九款番茄钟">
+      <!-- 01 波普番茄 -->
+      <a class="obj obj-riso" href={withBase('/riso/')}>
+        <div class="preview prev-riso" aria-hidden="true">
+          <span class="pr-chip">TOMATO CLUB</span>
+          <div class="pr-circle">
+            <div class="pr-wedge"></div>
+            <div class="pr-face">25:00</div>
           </div>
-          <div class="ed-rule"><span></span></div>
+          <span class="pr-stamps"><i class="on"></i><i class="on"></i><i></i><i></i></span>
         </div>
-        <div class="card-meta">
-          <span class="card-no">01</span>
-          <div class="card-text">
-            <h2>纸本</h2>
-            <p>杂志版式，超大衬线数字，一道朱红刻度</p>
-          </div>
-          <span class="card-arrow" aria-hidden="true">→</span>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-riso">波普印画</span><span class="obj-no">NO.01</span></div>
+          <h2>波普番茄</h2>
+          <p>撞色孔版海报、旋转刻度盘、集章卡与厨房叮铃。</p>
         </div>
       </a>
 
-      <a class="card card-still" href={withBase('/still/')}>
-        <div class="shot shot-still" aria-hidden="true">
-          <span class="st-seal">番</span>
-          <span class="st-ring">
-            <span class="st-read">
-              <span class="st-time">25:00</span>
-              <span class="st-phase">专注</span>
-            </span>
-          </span>
-        </div>
-        <div class="card-meta">
-          <span class="card-no">02</span>
-          <div class="card-text">
-            <h2>山气</h2>
-            <p>宣纸底色，宋体大字，柿红弧线与一枚小印</p>
+      <!-- 02 机械翻页 -->
+      <a class="obj obj-flap" href={withBase('/flap/')}>
+        <div class="preview prev-flap" aria-hidden="true">
+          <div class="pf-body">
+            <div class="pf-head"><span>SOLARI 74</span><span class="pf-lamps"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+            <div class="pf-tiles"><span>2</span><span>5</span><b>:</b><span>0</span><span>0</span></div>
           </div>
-          <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-flap">工业复古</span><span class="obj-no">NO.02</span></div>
+          <h2>机械翻页</h2>
+          <p>墨绿烤漆机身、3D 翻页数字卡片与机械钟双响。</p>
         </div>
       </a>
 
-      <a class="card card-instrument" href={withBase('/instrument/')}>
-        <div class="shot shot-instrument" aria-hidden="true">
-          <div class="in-top"><span>Ready</span><span>Cycle 0</span></div>
-          <div class="in-dial">
-            <span class="in-circle"></span>
-            <span class="in-time">25:00</span>
+      <!-- 03 像素掌机 -->
+      <a class="obj obj-pocket" href={withBase('/pocket/')}>
+        <div class="preview prev-pocket" aria-hidden="true">
+          <div class="pp-console">
+            <div class="pp-lcd">
+              <div class="pp-top">
+                <svg viewBox="0 0 12 12" width="22" height="22" shape-rendering="crispEdges">
+                  <rect x="5" y="1" width="2" height="2" fill="currentColor" />
+                  <rect x="3" y="3" width="6" height="6" fill="currentColor" />
+                  <rect x="4" y="5" width="1" height="1" fill="#a3b965" />
+                  <rect x="7" y="5" width="1" height="1" fill="#a3b965" />
+                </svg>
+                <span>25:00</span>
+              </div>
+              <div class="pp-bar"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="pp-ctrls"><span class="pp-dpad"></span><span class="pp-ab"><i></i><b></b></span></div>
           </div>
         </div>
-        <div class="card-meta">
-          <span class="card-no">03</span>
-          <div class="card-text">
-            <h2>仪表</h2>
-            <p>暗色机壳，刻度表盘，荧光黄绿的余量弧</p>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-pocket">像素掌机</span><span class="obj-no">NO.03</span></div>
+          <h2>像素掌机</h2>
+          <p>点阵绿屏、像素小番茄角色与 8-bit 过关音效。</p>
+        </div>
+      </a>
+
+      <!-- 04 磁带随身听 -->
+      <a class="obj obj-tape" href={withBase('/tape/')}>
+        <div class="preview prev-tape" aria-hidden="true">
+          <div class="pt-body">
+            <div class="pt-silver"></div>
+            <div class="pt-blue">
+              <div class="pt-cass">
+                <div class="pt-stripe"></div>
+                <div class="pt-reels"><i></i><b>25:00</b><i></i></div>
+              </div>
+              <div class="pt-keys"><span></span><span class="orange"></span><span></span></div>
+            </div>
           </div>
-          <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-tape">随身磁带</span><span class="obj-no">NO.04</span></div>
+          <h2>磁带随身听</h2>
+          <p>双卷轴转动消长、机械走带按键与卡带弹起声。</p>
+        </div>
+      </a>
+
+      <!-- 05 彩虹拍立得 -->
+      <a class="obj obj-polaroid" href={withBase('/polaroid/')}>
+        <div class="preview prev-polaroid" aria-hidden="true">
+          <div class="ppol-cam">
+            <div class="ppol-row"><span class="f"></span><span class="l"></span><span class="s"></span></div>
+            <div class="ppol-rainbow"></div>
+          </div>
+          <div class="ppol-card">
+            <div class="ppol-img"></div>
+            <span>25:00</span>
+          </div>
+        </div>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-pol">显影相纸</span><span class="obj-no">NO.05</span></div>
+          <h2>彩虹拍立得</h2>
+          <p>相纸从模糊渐显清晰，配快门咔嚓与吐纸声。</p>
+        </div>
+      </a>
+
+      <!-- 06 辉光管指令舱 -->
+      <a class="obj obj-nixie" href={withBase('/nixie/')}>
+        <div class="preview prev-nixie" aria-hidden="true">
+          <div class="pn-rack">
+            <span class="pn-tube">2</span>
+            <span class="pn-tube">5</span>
+            <b>:</b>
+            <span class="pn-tube">0</span>
+            <span class="pn-tube">0</span>
+          </div>
+        </div>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-nixie">航天仪表</span><span class="obj-no">NO.06</span></div>
+          <h2>辉光管指令舱</h2>
+          <p>琥珀玻璃辉光灯丝、燃料表与航天确认双哔声。</p>
+        </div>
+      </a>
+
+      <!-- 07 街角贩卖机 -->
+      <a class="obj obj-vending" href={withBase('/vending/')}>
+        <div class="preview prev-vending" aria-hidden="true">
+          <div class="pv-box">
+            <div class="pv-can"><span>25:00</span></div>
+            <div class="pv-btns"><i class="r"></i><i class="t"></i><i class="g"></i></div>
+          </div>
+        </div>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-vm">日式街角</span><span class="obj-no">NO.07</span></div>
+          <h2>街角贩卖机</h2>
+          <p>晴空蓝灯箱、液位冒泡下降与易拉罐落槽咚哐声。</p>
+        </div>
+      </a>
+
+      <!-- 08 票根打印机 -->
+      <a class="obj obj-ticket" href={withBase('/ticket/')}>
+        <div class="preview prev-ticket" aria-hidden="true">
+          <div class="ptk-head"></div>
+          <div class="ptk-paper">
+            <b>25:00</b>
+            <span>READY</span>
+            <i></i>
+          </div>
+        </div>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-tk">热敏票根</span><span class="obj-no">NO.08</span></div>
+          <h2>票根打印机</h2>
+          <p>锯齿车票打印便签，蓝色邮戳与走纸盖章音效。</p>
+        </div>
+      </a>
+
+      <!-- 09 胡桃木黑胶机 -->
+      <a class="obj obj-vinyl" href={withBase('/vinyl/')}>
+        <div class="preview prev-vinyl" aria-hidden="true">
+          <div class="pvn-base">
+            <div class="pvn-disc"><span class="pvn-lbl"></span></div>
+            <span class="pvn-arm"></span>
+          </div>
+        </div>
+        <div class="obj-info">
+          <div class="obj-head"><span class="obj-tag tag-vn">唱片电唱</span><span class="obj-no">NO.09</span></div>
+          <h2>胡桃木黑胶机</h2>
+          <p>黑胶旋转、黄铜唱臂滑入内圈与温暖和弦余音。</p>
         </div>
       </a>
     </section>
 
-    <p class="foot">
-      三版功能一致：专注 / 小憩 / 长休息时长都能自己定，设置自动保存在本机；完成后有柔和提示音，空格键可随时开始或暂停。
-    </p>
+    <footer class="shop-foot">
+      <span>9 款专属 Web Audio 合成音效</span>
+      <span>计时中自动防息屏（Wake Lock）</span>
+      <span>今日累计跨款共享持久化</span>
+      <span>可选自动连播 &amp; 系统通知</span>
+      <span>单行专注便签直印器物上</span>
+      <span>空格键快捷开始 / 暂停</span>
+    </footer>
   </main>
+
+  <script>
+    import { loadDailyStats } from '../scripts/pomodoro';
+
+    const el = document.querySelector<HTMLElement>('[data-home-today]');
+    if (el) {
+      const s = loadDailyStats();
+      el.textContent = `今日 ${s.completed} 颗 · ${s.minutes} 分`;
+    }
+  </script>
 </BaseLayout>
 
 <style>
-  .home {
-    width: min(1120px, 100% - 2rem);
-    margin: 0 auto;
-    padding: clamp(1.25rem, 3vw, 2.75rem) 0 2.5rem;
+  :global(.shop-body) {
+    background-color: #f4efe4;
+    background-image: radial-gradient(rgba(20, 24, 48, 0.09) 1.2px, transparent 1.3px);
+    background-size: 20px 20px;
+    color: #141830;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  .home-top {
+  .shop {
+    width: min(1180px, 100% - 2rem);
+    margin: 0 auto;
+    padding: clamp(16px, 2.8vw, 32px) 0 clamp(28px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 3vw, 32px);
+  }
+
+  .shop-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 14px;
-    border-bottom: 1px solid rgba(26, 24, 19, 0.14);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #7f796b;
+    border-bottom: 2.5px solid #141830;
   }
 
-  .home-brand {
-    color: #1a1813;
-    font-weight: 600;
-    letter-spacing: 0.26em;
-  }
-
-  .home-note {
-    white-space: nowrap;
-  }
-
-  .intro {
-    margin: clamp(24px, 5vw, 56px) 0 clamp(22px, 3.4vw, 38px);
-  }
-
-  .intro h1 {
-    margin: 0 0 14px;
-    font-size: clamp(2.1rem, 5.4vw, 3.6rem);
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: #1a1813;
-  }
-
-  .intro p {
-    margin: 0;
-    max-width: 34em;
-    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-    line-height: 1.8;
-    color: #6f6a5f;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(12px, 1.6vw, 18px);
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 22px;
-    text-decoration: none;
-    transition: transform 0.24s ease, box-shadow 0.24s ease;
-  }
-
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 44px rgba(40, 34, 24, 0.16);
-  }
-
-  .card:focus-visible {
-    outline: 2px solid #d8431f;
-    outline-offset: 3px;
-  }
-
-  .shot {
-    position: relative;
-    height: clamp(208px, 22vw, 252px);
-    overflow: hidden;
-  }
-
-  .card-meta {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 18px 18px;
-  }
-
-  .card-no {
-    margin-top: 3px;
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-    opacity: 0.55;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .card-text {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .card-text h2 {
-    margin: 0 0 4px;
-    font-size: 18px;
-    font-weight: 600;
+  .shop-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 900;
     letter-spacing: 0.06em;
   }
 
-  .card-text p {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.6;
-    opacity: 0.72;
+  .shop-stamp {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #ffd83b;
+    border: 2.5px solid #141830;
+    box-shadow: 2.5px 2.5px 0 #141830;
+    display: grid;
+    place-items: center;
   }
 
-  .card-arrow {
-    margin-top: 1px;
-    font-size: 16px;
-    transition: transform 0.2s ease;
-  }
-
-  .card:hover .card-arrow {
-    transform: translateX(4px);
-  }
-
-  /* ── 01 纸本 ── */
-  .card-editorial {
-    background: #edeae2;
-    border: 1px solid rgba(26, 24, 19, 0.14);
-    color: #1a1813;
-  }
-
-  .shot-editorial {
+  .shop-right {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 16px 20px 18px;
-  }
-
-  .ed-top {
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 9px;
-    border-bottom: 1px solid rgba(26, 24, 19, 0.15);
-    font-size: 8.5px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #7f796b;
-  }
-
-  .ed-body {
-    flex: 1;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
+    align-items: center;
     gap: 10px;
-    padding-top: 10px;
   }
 
-  .ed-word {
-    writing-mode: vertical-rl;
-    font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    line-height: 1;
+  .today-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fffcf4;
+    border: 2px solid #141830;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
-  .ed-num {
-    font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
-    font-size: clamp(2.7rem, 6.8vw, 4.4rem);
-    line-height: 0.82;
-    letter-spacing: -0.045em;
+  .shop-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #464a62;
+    white-space: nowrap;
   }
 
-  .ed-rule {
-    position: relative;
-    height: 1px;
-    margin-top: 12px;
-    background: rgba(26, 24, 19, 0.3);
+  /* Hero */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
   }
 
-  .ed-rule span {
-    position: absolute;
-    top: -0.5px;
-    left: 0;
-    width: 42%;
-    height: 2px;
-    background: #d8431f;
+  .hero-copy {
+    max-width: 680px;
   }
 
-  .card-editorial .card-no {
-    color: #d8431f;
-    opacity: 1;
+  .hero-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    background: #141830;
+    color: #ffd83b;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    border-radius: 5px;
+    transform: rotate(-1.5deg);
   }
 
-  /* ── 02 山气 ── */
-  .card-still {
-    background: linear-gradient(180deg, #f7f3e8 0%, #efe8d8 100%);
-    border: 1px solid rgba(44, 43, 36, 0.12);
-    color: #2c2b24;
-    font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 4.8vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
 
-  .shot-still {
-    display: grid;
-    place-items: center;
+  .hero p {
+    margin: 0;
+    font-size: clamp(0.92rem, 1.25vw, 1rem);
+    line-height: 1.72;
+    color: #454961;
   }
 
-  .st-seal {
-    position: absolute;
-    top: 14px;
-    left: 16px;
-    display: inline-grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-    background: #c4552c;
-    color: #fdf9ef;
-    font-family: 'Songti SC', 'STSong', serif;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1;
-    transform: rotate(-3deg);
-  }
-
-  .st-ring {
-    position: relative;
-    display: grid;
-    place-items: center;
+  .hero-sticker {
+    flex: 0 0 auto;
     width: 148px;
-    height: 148px;
-  }
-
-  .st-ring::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from -90deg, #c4552c 0 286deg, rgba(44, 43, 36, 0.14) 286deg);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-  }
-
-  .st-ring::after {
-    content: '';
-    position: absolute;
-    inset: 9%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 40%, #fffdf5 0%, rgba(245, 236, 217, 0.3) 72%);
-  }
-
-  .st-read {
-    position: relative;
-    z-index: 1;
+    padding: 14px 12px;
+    background: #f03d26;
+    color: #fffaf0;
+    border: 3px solid #141830;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 #1a3af0;
+    transform: rotate(4deg);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
   }
 
-  .st-time {
-    font-size: 28px;
-    font-weight: 700;
+  .hero-sticker span {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: #ffd83b;
+  }
+
+  .hero-sticker strong {
+    font-size: 40px;
+    font-weight: 900;
     line-height: 1;
-    letter-spacing: 0.01em;
   }
 
-  .st-phase {
-    font-size: 10px;
-    letter-spacing: 0.42em;
-    padding-left: 0.42em;
-    color: #c4552c;
+  /* 九宫格 */
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
   }
 
-  .card-still .card-no {
-    color: #c4552c;
-    opacity: 1;
-  }
-
-  /* ── 03 仪表 ── */
-  .card-instrument {
-    background-color: #0b0c0b;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.2px);
-    background-size: 18px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #e8e6df;
-  }
-
-  .shot-instrument {
+  .obj {
     display: flex;
     flex-direction: column;
-    padding: 14px 18px 16px;
+    border-radius: 20px;
+    border: 2.5px solid #141830;
+    overflow: hidden;
+    text-decoration: none;
+    color: #141830;
+    background: #fffcf4;
+    box-shadow: 5px 5px 0 var(--sh, #141830);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
   }
 
-  .in-top {
-    display: flex;
-    justify-content: space-between;
-    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-    font-size: 8.5px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #82857b;
+  .obj:hover {
+    transform: translate(-2px, -4px);
+    box-shadow: 8px 9px 0 var(--sh, #141830);
   }
 
-  .in-dial {
+  .obj:focus-visible {
+    outline: 3px solid #1a3af0;
+    outline-offset: 3px;
+  }
+
+  .preview {
+    height: 176px;
     position: relative;
-    flex: 1;
+    overflow: hidden;
+    border-bottom: 2.5px solid #141830;
     display: grid;
     place-items: center;
-    margin-top: 4px;
   }
 
-  .in-circle {
-    position: relative;
-    width: 136px;
-    height: 136px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 38%, #20241e 0%, #131511 68%);
+  .obj-info {
+    padding: 13px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
   }
 
-  .in-circle::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: repeating-conic-gradient(
-      from -0.5deg,
-      rgba(232, 230, 223, 0.55) 0 1.2deg,
-      transparent 1.2deg 7deg
-    );
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px));
+  .obj-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .in-circle::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from -90deg, #d4ff3f 0 252deg, rgba(255, 255, 255, 0.08) 252deg);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  .obj-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1.5px solid #141830;
+    font-size: 10px;
+    font-weight: 900;
   }
 
-  .in-time {
-    position: absolute;
-    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: #e8e6df;
+  .obj-no {
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #5c6078;
   }
 
-  .card-instrument .card-no {
-    color: #d4ff3f;
-    opacity: 1;
+  .obj-info h2 {
+    margin: 2px 0 0;
+    font-size: 18px;
+    font-weight: 900;
   }
 
-  .card-instrument:focus-visible {
-    outline-color: #d4ff3f;
-  }
-
-  .foot {
-    margin: 22px 0 0;
+  .obj-info p {
+    margin: 0;
     font-size: 12.5px;
-    line-height: 1.8;
-    color: #8a8478;
+    line-height: 1.55;
+    color: #464a62;
   }
 
-  @media (max-width: 900px) {
-    .grid {
+  /* 卡片阴影色 & 标签色 */
+  .obj-riso { --sh: #1a3af0; } .tag-riso { background: #ffd83b; }
+  .obj-flap { --sh: #154037; } .tag-flap { background: #154037; color: #ff981e; }
+  .obj-pocket { --sh: #b8295a; } .tag-pocket { background: #b8295a; color: #fff; }
+  .obj-tape { --sh: #1e4ca1; } .tag-tape { background: #1e4ca1; color: #fff; }
+  .obj-polaroid { --sh: #e63946; } .tag-pol { background: #fcbf49; }
+  .obj-nixie { --sh: #f05a1e; } .tag-nixie { background: #2b313b; color: #ff9d3b; }
+  .obj-vending { --sh: #2b7cd3; } .tag-vm { background: #2b7cd3; color: #fff; }
+  .obj-ticket { --sh: #1f4d99; } .tag-tk { background: #fffdf5; color: #1f4d99; }
+  .obj-vinyl { --sh: #5e3920; } .tag-vn { background: #7d2433; color: #fff; }
+
+  /* 01 波普 */
+  .prev-riso {
+    background-color: #f7efe0;
+    background-image: radial-gradient(rgba(26, 58, 240, 0.2) 1.3px, transparent 1.4px);
+    background-size: 12px 12px;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 12px;
+  }
+  .pr-chip { align-self: flex-start; padding: 2px 6px; background: #1a3af0; color: #fff; font-size: 8.5px; font-weight: 900; border: 1.5px solid #0e1748; border-radius: 4px; }
+  .pr-circle { position: relative; width: 98px; height: 98px; border-radius: 50%; background: #f03d26; border: 2.5px solid #0e1748; box-shadow: 4px 4px 0 #0e1748; display: grid; place-items: center; }
+  .pr-wedge { position: absolute; inset: 7px; border-radius: 50%; border: 2px solid #0e1748; background: conic-gradient(#ffd83b 0 72%, #fffaf0 72% 100%); }
+  .pr-face { position: relative; z-index: 2; width: 56px; height: 56px; border-radius: 50%; background: #fffaf0; border: 2px solid #0e1748; display: grid; place-items: center; font-size: 14px; font-weight: 900; }
+  .pr-stamps { display: flex; gap: 4px; }
+  .pr-stamps i { width: 13px; height: 13px; border-radius: 4px; border: 1.5px dashed rgba(14, 23, 72, 0.35); background: #fff; }
+  .pr-stamps i.on { border-style: solid; border-color: #0e1748; background: #f03d26; }
+
+  /* 02 翻页 */
+  .prev-flap { background: #d6d2c6; padding: 16px; }
+  .pf-body { width: 224px; background: #154037; border-radius: 14px; padding: 12px; border: 2px solid #0d2a24; box-shadow: 0 10px 18px -10px rgba(0,0,0,0.6); }
+  .pf-head { display: flex; justify-content: space-between; font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: #f5f0e3; margin-bottom: 8px; }
+  .pf-lamps { display: flex; gap: 4px; }
+  .pf-lamps i { width: 7px; height: 7px; border-radius: 50%; background: #0b1c18; }
+  .pf-lamps i.on { background: #ff981e; box-shadow: 0 0 6px #ff981e; }
+  .pf-tiles { background: #d8d4c8; padding: 8px; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .pf-tiles span { width: 32px; height: 46px; border-radius: 5px; background: linear-gradient(180deg, #272b29 0 48%, #090a0a 49% 51%, #1b1e1c 52% 100%); color: #f5f0e3; display: grid; place-items: center; font-size: 24px; font-weight: 800; }
+  .pf-tiles b { color: #ff981e; font-size: 20px; }
+
+  /* 03 掌机 */
+  .prev-pocket { background: #e8e4f0; padding: 14px; }
+  .pp-console { width: 132px; padding: 10px; background: #dfd9cc; border: 2px solid #9f9685; border-radius: 10px 10px 24px 10px; box-shadow: 0 4px 0 #9f9685; display: flex; flex-direction: column; gap: 10px; }
+  .pp-lcd { background: #a3b965; color: #1a2d13; border: 4px solid #312c3b; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+  .pp-top { display: flex; align-items: center; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 14px; font-weight: 900; }
+  .pp-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; border: 1.5px solid #1a2d13; padding: 1.5px; }
+  .pp-bar i { height: 5px; background: #1a2d13; }
+  .pp-bar i:nth-child(n+4) { opacity: 0.2; }
+  .pp-ctrls { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+  .pp-dpad { width: 22px; height: 22px; position: relative; }
+  .pp-dpad::before, .pp-dpad::after { content: ''; position: absolute; background: #2d2933; border-radius: 2px; }
+  .pp-dpad::before { left: 7px; top: 0; width: 8px; height: 22px; }
+  .pp-dpad::after { top: 7px; left: 0; height: 8px; width: 22px; }
+  .pp-ab { display: flex; gap: 5px; transform: rotate(-16deg); }
+  .pp-ab i, .pp-ab b { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .pp-ab i { background: #4d3f6b; } .pp-ab b { background: #b8295a; }
+
+  /* 04 磁带 */
+  .prev-tape { background: #d9e0ea; padding: 16px; }
+  .pt-body { width: 220px; height: 112px; display: grid; grid-template-columns: 28px 1fr; border-radius: 12px; overflow: hidden; border: 2px solid #0e2452; box-shadow: 0 5px 0 #102a60; }
+  .pt-silver { background: linear-gradient(90deg, #e5eaf0, #a2adbc); border-right: 1.5px solid #6b7687; }
+  .pt-blue { background: #1e4ca1; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pt-cass { background: #f3ede0; border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+  .pt-stripe { height: 5px; background: linear-gradient(90deg, #f25c1c 0 45%, #ffd24c 45% 75%, #1e4ca1 75%); border-radius: 2px; }
+  .pt-reels { background: #2b2016; border-radius: 5px; padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; color: #ffd369; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; }
+  .pt-reels i { width: 22px; height: 22px; border-radius: 50%; background: #f3ede0; border: 4px solid #4d3423; }
+  .pt-keys { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 5px; }
+  .pt-keys span { height: 16px; border-radius: 4px; background: #d8e0eb; }
+  .pt-keys span.orange { background: #f25c1c; }
+
+  /* 05 拍立得 */
+  .prev-polaroid { background: #ece7dc; display: flex; flex-direction: column; padding: 14px; }
+  .ppol-cam { width: 142px; background: #f6f2e8; border: 2px solid #a9a192; border-radius: 12px 12px 6px 6px; padding: 10px 10px 0; position: relative; z-index: 2; }
+  .ppol-row { display: flex; justify-content: space-between; align-items: center; }
+  .ppol-row .f { width: 26px; height: 14px; border-radius: 3px; background: #b8c2ce; border: 1.5px solid #444; }
+  .ppol-row .l { width: 24px; height: 24px; border-radius: 50%; background: #1c1d24; border: 3px solid #333; }
+  .ppol-row .s { width: 20px; height: 20px; border-radius: 50%; background: #e63946; border: 1.5px solid #6b131b; }
+  .ppol-rainbow { height: 8px; width: 42px; margin: 8px auto 0; background: linear-gradient(90deg, #e63946 0 16%, #f77f00 16% 33%, #fcbf49 33% 50%, #2a9d8f 50% 66%, #1d70b8 66% 83%, #7b2cbf 83%); }
+  .ppol-card { width: 106px; margin-top: -2px; background: #fff; padding: 6px 6px 8px; border: 1px solid rgba(0,0,0,0.14); box-shadow: 0 8px 14px -8px rgba(0,0,0,0.35); text-align: center; }
+  .ppol-img { height: 64px; background: linear-gradient(180deg, #2c4e8a 0 42%, #ff7a4f 42% 68%, #1d3557 68%); border-radius: 2px; margin-bottom: 4px; }
+  .ppol-card span { font-size: 12px; font-weight: 900; font-family: ui-monospace, monospace; }
+
+  /* 06 辉光管 */
+  .prev-nixie { background: #1d2128; padding: 16px; }
+  .pn-rack { display: flex; align-items: center; gap: 6px; padding: 16px 14px; background: #12151a; border: 2px solid #495262; border-radius: 12px; }
+  .pn-tube { width: 34px; height: 56px; border-radius: 16px 16px 4px 4px; background: radial-gradient(circle, rgba(255,140,36,0.22), #120e0b 75%); border: 1.5px solid rgba(255,210,160,0.3); color: #ffd28a; text-shadow: 0 0 8px #ff8c24, 0 0 14px #ff8c24; font-family: ui-monospace, monospace; font-size: 28px; display: grid; place-items: center; }
+  .pn-rack b { color: #ff8c24; text-shadow: 0 0 8px #ff8c24; font-size: 22px; }
+
+  /* 07 贩卖机 */
+  .prev-vending { background: #d9ecfa; padding: 14px; }
+  .pv-box { width: 204px; background: #2b7cd3; border: 2px solid #133966; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 14px; box-shadow: 0 5px 0 #133966; }
+  .pv-can { width: 62px; height: 96px; border-radius: 10px / 6px; background: linear-gradient(180deg, #dce3ea 0 14%, #ff6b57 14% 72%, #c93022 72%); border: 2px solid #162940; display: grid; place-items: center; color: #fff; font-family: ui-monospace, monospace; font-size: 13px; font-weight: 900; }
+  .pv-btns { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .pv-btns i { height: 22px; border-radius: 6px; background: #f2f7fc; border: 1.5px solid #133966; position: relative; }
+  .pv-btns i::before { content: ''; position: absolute; left: 8px; top: 5px; width: 9px; height: 9px; border-radius: 50%; }
+  .pv-btns .r::before { background: #e84333; }
+  .pv-btns .t::before { background: #1ea896; }
+  .pv-btns .g::before { background: #599c3c; }
+
+  /* 08 票根 */
+  .prev-ticket { background: #e2dfd7; display: flex; flex-direction: column; padding: 14px; }
+  .ptk-head { width: 150px; height: 24px; border-radius: 10px 10px 4px 4px; background: #c5bfb2; border: 2px solid #595246; z-index: 2; }
+  .ptk-paper { width: 124px; margin-top: -2px; background: #fffdf5; padding: 12px 10px 16px; border-left: 1px solid rgba(0,0,0,0.2); border-right: 1px solid rgba(0,0,0,0.2); box-shadow: 0 10px 16px -10px rgba(0,0,0,0.35); display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+  .ptk-paper b { font-family: ui-monospace, monospace; font-size: 22px; color: #2b241d; }
+  .ptk-paper span { padding: 1px 6px; border: 1.5px solid #1f4d99; color: #1f4d99; font-size: 9px; font-weight: 900; transform: rotate(-8deg); }
+  .ptk-paper i { width: 88%; height: 14px; background: repeating-linear-gradient(90deg, #2b241d 0 2px, transparent 2px 5px); opacity: 0.7; }
+
+  /* 09 黑胶 */
+  .prev-vinyl { background: #e9e1d5; padding: 14px; }
+  .pvn-base { width: 196px; height: 126px; border-radius: 14px; background: linear-gradient(155deg, #805232, #422614); border: 2px solid #2b180b; box-shadow: 0 5px 0 #2b180b; position: relative; display: flex; align-items: center; padding-left: 18px; }
+  .pvn-disc { width: 96px; height: 96px; border-radius: 50%; background: repeating-radial-gradient(circle, #101012 0 2px, #211f24 2px 4px); border: 3px solid #d4b06a; display: grid; place-items: center; }
+  .pvn-lbl { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #f5efe2 0 42%, #7d2433 43% 100%); border: 2px solid #111; }
+  .pvn-arm { position: absolute; right: 24px; top: 14px; width: 6px; height: 76px; background: linear-gradient(90deg, #f3e2bb, #a88642); border-radius: 4px; transform: rotate(18deg); transform-origin: top center; }
+
+  /* Footer */
+  .shop-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-top: 14px;
+    border-top: 2px dashed rgba(20, 24, 48, 0.22);
+    font-size: 12px;
+    font-weight: 700;
+    color: #464a62;
+  }
+
+  .shop-foot span::before {
+    content: '● ';
+    color: #f03d26;
+    font-size: 9.5px;
+  }
+
+  @media (max-width: 960px) and (min-width: 581px) {
+    .shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .obj:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      flex-direction: row;
+    }
+
+    .obj:last-child:nth-child(odd) .preview {
+      width: 46%;
+      height: auto;
+      min-height: 176px;
+      border-bottom: none;
+      border-right: 2.5px solid #141830;
+    }
+
+    .obj:last-child:nth-child(odd) .obj-info {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .hero-sticker {
+      display: none;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .shop {
+      width: calc(100% - 1.25rem);
+    }
+
+    .shelf {
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
     }
 
-    .shot {
-      height: 188px;
+    .shop-tag {
+      display: none;
     }
 
-    .ed-num {
-      font-size: clamp(3rem, 13vw, 4.4rem);
-    }
-  }
-
-  @media (max-width: 420px) {
-    .home-note {
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-    }
-
-    .card-meta {
-      padding: 14px 16px 16px;
+    .preview {
+      height: 168px;
     }
   }
 </style>

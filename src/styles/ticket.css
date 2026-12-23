@@ -1,0 +1,506 @@
+/* ── 票根打印机 / TICKET 09 ── */
+
+.theme-ticket {
+  --desk: #e2dfd7;
+  --printer: #d3cec3;
+  --printer-lo: #a9a294;
+  --paper: #fffdf5;
+  --ink: #2b241d;
+  --stamp: #1f4d99;
+  --accent: #b84a2a;
+
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(rgba(43, 36, 29, 0.08) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--ink);
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', 'PingFang SC', 'Hiragino Sans GB', Menlo, monospace;
+}
+
+.theme-ticket:has([data-pomodoro][data-phase='short']) {
+  --stamp: #157a64;
+}
+
+.theme-ticket:has([data-pomodoro][data-phase='long']) {
+  --stamp: #8f3b76;
+}
+
+.tk-stage {
+  --progress: 0;
+  --remaining: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 22px);
+  padding: clamp(14px, 2.6vw, 26px) clamp(12px, 3vw, 24px) max(24px, env(safe-area-inset-bottom));
+}
+
+.tk-top {
+  width: min(920px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+.tk-code {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(43, 36, 29, 0.62);
+}
+
+.tk-layout {
+  width: min(920px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+  gap: clamp(20px, 3.6vw, 38px);
+  align-items: start;
+}
+
+/* 左侧打印机 + 热敏小票 */
+.printer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.printer-head {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: linear-gradient(180deg, #e7e2d7 0%, var(--printer) 65%, var(--printer-lo) 100%);
+  border: 2px solid #6e675a;
+  border-radius: 20px 20px 10px 10px;
+  padding: 16px 20px 14px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.7),
+    0 14px 28px -16px rgba(43, 36, 29, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.printer-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.printer-brand {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.printer-led {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.printer-led i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6c665a;
+}
+
+.tk-stage[data-running='true'] .printer-led i {
+  background: #1ca65c;
+  box-shadow: 0 0 8px rgba(28, 166, 92, 0.75);
+}
+
+.paper-slot {
+  height: 12px;
+  background: #1f1b16;
+  border-radius: 999px;
+  box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* 锯齿热敏小票 */
+.receipt {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  margin-top: -6px;
+  background: var(--paper);
+  padding: 20px 18px 26px;
+  border-left: 1.5px solid rgba(43, 36, 29, 0.18);
+  border-right: 1.5px solid rgba(43, 36, 29, 0.18);
+  box-shadow: 0 18px 34px -18px rgba(43, 36, 29, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink);
+}
+
+/* 底部锯齿撕边 */
+.receipt::after {
+  content: '';
+  position: absolute;
+  left: -1.5px;
+  right: -1.5px;
+  bottom: -10px;
+  height: 12px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%),
+    linear-gradient(-135deg, var(--paper) 50%, transparent 50%);
+  background-size: 16px 12px;
+  background-repeat: repeat-x;
+}
+
+.rc-title {
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed rgba(43, 36, 29, 0.35);
+}
+
+.rc-title strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.rc-title span {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(43, 36, 29, 0.58);
+}
+
+.rc-kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rc-kv b {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  max-width: 185px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 票面大数字 + 邮戳 */
+.rc-hero {
+  position: relative;
+  padding: 14px 0;
+  margin: 4px 0;
+  border-top: 1.5px dashed rgba(43, 36, 29, 0.35);
+  border-bottom: 1.5px dashed rgba(43, 36, 29, 0.35);
+  text-align: center;
+}
+
+.rc-time {
+  font-size: clamp(2.5rem, 6vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(43, 36, 29, 0.62);
+}
+
+/* 倾斜邮戳印章 */
+.rc-stamp {
+  position: absolute;
+  right: 2px;
+  top: 6px;
+  padding: 3px 8px;
+  border: 2.5px solid var(--stamp);
+  border-radius: 6px;
+  color: var(--stamp);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  transform: rotate(-10deg);
+  opacity: 0.88;
+  background: rgba(255, 253, 245, 0.82);
+}
+
+/* 打印刻度条 */
+.rc-blocks {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.rc-blk {
+  height: 10px;
+  background: rgba(43, 36, 29, 0.1);
+}
+
+.rc-blk.is-filled {
+  background: var(--ink);
+}
+
+/* 装饰条形码 */
+.rc-barcode {
+  height: 28px;
+  margin-top: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #2b241d 0 2px,
+    transparent 2px 5px,
+    #2b241d 5px 8px,
+    transparent 8px 10px,
+    #2b241d 10px 11px,
+    transparent 11px 15px
+  );
+  opacity: 0.78;
+}
+
+.rc-foot {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(43, 36, 29, 0.55);
+}
+
+/* 右侧控制区 */
+.tk-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+.tk-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 4px 4px 0 rgba(43, 36, 29, 0.18);
+}
+
+.tk-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: rgba(43, 36, 29, 0.62);
+}
+
+.tk-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tk-phase-btn {
+  min-height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #f1ece0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tk-phase-btn.is-active {
+  background: var(--stamp);
+  border-color: var(--stamp);
+  color: #fff;
+}
+
+.tk-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 8px;
+}
+
+.tk-btn {
+  min-height: 52px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #f1ece0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.tk-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.tk-btn-main {
+  background: var(--ink);
+  color: #fffdf5;
+  font-size: 17px;
+}
+
+/* 集票孔 */
+.tk-stubs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tk-stub {
+  padding: 10px 6px;
+  border: 2px dashed rgba(43, 36, 29, 0.35);
+  border-radius: 6px;
+  text-align: center;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(43, 36, 29, 0.35);
+}
+
+.tk-stub.is-lit {
+  border-style: solid;
+  border-color: var(--stamp);
+  color: var(--stamp);
+  background: rgba(31, 77, 153, 0.08);
+}
+
+.tk-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tk-step {
+  padding: 8px;
+  border: 1.5px solid rgba(43, 36, 29, 0.25);
+  border-radius: 8px;
+  background: #f5f1e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tk-step-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tk-step-row button {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: var(--paper);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.tk-step-row input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.tk-step-row input::-webkit-outer-spin-button,
+.tk-step-row input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.tk-snd-line {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(43, 36, 29, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tk-snd-line label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.tk-snd-line input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--stamp);
+}
+
+.tk-extras {
+  width: min(920px, 100%);
+  --tx-bg: var(--paper);
+  --tx-ink: var(--ink);
+  --tx-muted: rgba(43, 36, 29, 0.65);
+  --tx-border: rgba(43, 36, 29, 0.28);
+  --tx-accent: var(--stamp);
+}
+
+@media (max-width: 820px) {
+  .tk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .printer-col {
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .tk-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tk-step {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .tk-step-row {
+    width: 118px;
+  }
+}

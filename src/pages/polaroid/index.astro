@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimerExtras from '../../components/TimerExtras.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/polaroid.css';
+---
+
+<BaseLayout
+  title="彩虹拍立得 · INSTANT 600"
+  description="拍立得相纸显影番茄钟：随着倒计时推进，相纸画面从模糊暗沉慢慢显影清晰，适配手机、平板与桌面。"
+  bodyClass="theme-polaroid"
+>
+  <div class="pol-stage" data-pomodoro data-phase="focus" data-running="false">
+    <header class="pol-top">
+      <a class="pol-back" href={withBase('/')}>← 番茄百货</a>
+      <span class="pol-meta">INSTANT 600 · FILM TIMER</span>
+    </header>
+
+    <main class="pol-layout">
+      <section class="camera-col" aria-label="拍立得显影计时器">
+        <div class="cam-body">
+          <div class="cam-row">
+            <div class="cam-flash" aria-hidden="true"></div>
+            <div class="cam-lens" aria-hidden="true"></div>
+            <button type="button" class="cam-shutter" data-toggle aria-pressed="false" aria-label="快门：开始或暂停">
+              <span data-toggle-label>开始</span>
+            </button>
+          </div>
+          <div class="rainbow-band" aria-hidden="true"></div>
+          <div class="eject-slot" aria-hidden="true"></div>
+        </div>
+
+        <article class="photo-drop">
+          <div class="photo-frame">
+            <svg class="photo-art" viewBox="0 0 300 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="pol-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2c4e8a" />
+                  <stop offset="48%" stop-color="#f2845c" />
+                  <stop offset="100%" stop-color="#ffd166" />
+                </linearGradient>
+              </defs>
+              <rect width="300" height="300" fill="url(#pol-sky)" />
+              <circle cx="150" cy="148" r="56" fill="#ff5a36" />
+              <path d="M150 96 C126 96 112 82 106 66 C126 68 140 78 150 90 C160 78 174 68 194 66 C188 82 174 96 150 96Z" fill="#2a9d8f" />
+              <path d="M0 205 Q80 180 150 200 T300 192 L300 300 L0 300 Z" fill="#1d3557" />
+              <path d="M0 232 Q95 214 190 234 T300 225 L300 300 L0 300 Z" fill="#0f1d33" />
+              <ellipse cx="150" cy="240" rx="48" ry="6" fill="#ffd166" opacity="0.45" />
+            </svg>
+            <span class="photo-badge" data-percent>0%</span>
+          </div>
+
+          <div class="photo-chin">
+            <span class="photo-time" data-time>25:00</span>
+            <div class="photo-caption-col">
+              <span class="photo-phase" data-phase-label>专注</span>
+              <span class="photo-note" data-task-display data-task-empty="显影中 · 慢慢来">显影中 · 慢慢来</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="pol-controls" aria-label="相机控制与相片墙">
+        <div class="pol-card">
+          <div class="pol-card-head">
+            <span>选择胶片模式</span>
+            <span data-state-text>准备就绪</span>
+          </div>
+          <div class="pol-phases" role="group" aria-label="计时阶段">
+            <button type="button" class="pol-phase-btn is-active" data-phase="focus">专注</button>
+            <button type="button" class="pol-phase-btn" data-phase="short">小憩</button>
+            <button type="button" class="pol-phase-btn" data-phase="long">长休</button>
+          </div>
+        </div>
+
+        <div class="pol-card">
+          <div class="pol-card-head">
+            <span>快门操作</span>
+            <span>TOTAL <b data-total-label>25:00</b></span>
+          </div>
+          <div class="pol-actions">
+            <button type="button" class="pol-btn" data-reset>重置</button>
+            <button type="button" class="pol-btn pol-btn-main" id="pol-main-trigger">按快门</button>
+            <button type="button" class="pol-btn" data-skip>跳过</button>
+          </div>
+        </div>
+
+        <div class="pol-card">
+          <div class="pol-card-head">
+            <span>本轮显影相片墙</span>
+            <span><b data-cycle-count>0/4</b> · DONE <b data-completed>0</b></span>
+          </div>
+          <div class="pol-gallery" data-cycle-dots aria-hidden="true">
+            <div class="mini-pol" data-cycle-dot style="--tilt:-4deg"><div class="mini-pic"></div></div>
+            <div class="mini-pol" data-cycle-dot style="--tilt:3deg"><div class="mini-pic"></div></div>
+            <div class="mini-pol" data-cycle-dot style="--tilt:-2deg"><div class="mini-pic"></div></div>
+            <div class="mini-pol" data-cycle-dot style="--tilt:4deg"><div class="mini-pic"></div></div>
+          </div>
+        </div>
+
+        <div class="pol-card">
+          <div class="pol-card-head">
+            <span>曝光时长（分钟）</span>
+            <span>FILM</span>
+          </div>
+          <div class="pol-settings">
+            <div class="pol-step">
+              <span>专注</span>
+              <div class="pol-step-ctrl">
+                <button type="button" class="pol-step-btn" data-step-phase="focus" data-step-delta="-1" aria-label="专注减1分钟">−</button>
+                <input class="pol-input" type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+                <button type="button" class="pol-step-btn" data-step-phase="focus" data-step-delta="1" aria-label="专注加1分钟">+</button>
+              </div>
+            </div>
+            <div class="pol-step">
+              <span>小憩</span>
+              <div class="pol-step-ctrl">
+                <button type="button" class="pol-step-btn" data-step-phase="short" data-step-delta="-1" aria-label="小憩减1分钟">−</button>
+                <input class="pol-input" type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+                <button type="button" class="pol-step-btn" data-step-phase="short" data-step-delta="1" aria-label="小憩加1分钟">+</button>
+              </div>
+            </div>
+            <div class="pol-step">
+              <span>长休</span>
+              <div class="pol-step-ctrl">
+                <button type="button" class="pol-step-btn" data-step-phase="long" data-step-delta="-1" aria-label="长休减1分钟">−</button>
+                <input class="pol-input" type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+                <button type="button" class="pol-step-btn" data-step-phase="long" data-step-delta="1" aria-label="长休加1分钟">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="pol-sound-row">
+            <label>
+              <input type="checkbox" data-sound checked />
+              <span>快门与到点音效</span>
+            </label>
+            <span data-sound-label>ON</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="pol-extras">
+      <TimerExtras placeholder="写在相纸底边的纪念文字" />
+    </div>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) {
+      const mainBtn = document.getElementById('pol-main-trigger');
+      const pomodoro = mountPomodoro(root, 'pomodoro:settings:polaroid', {
+        soundProfile: 'polaroid',
+        onState({ state }) {
+          if (mainBtn) mainBtn.textContent = state.running ? '暂停曝光' : '开始显影';
+        },
+      });
+      mainBtn?.addEventListener('click', () => pomodoro.toggle());
+    }
+  </script>
+</BaseLayout>
