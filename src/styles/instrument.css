@@ -1,0 +1,466 @@
+/* 仪表 Instrument —— 暗色机壳、荧光黄绿强调、刻度表盘、等宽数字的精密仪器感 */
+
+body.theme-instrument {
+  --bg: #0b0c0b;
+  --panel: #151714;
+  --well: #0f110f;
+  --ink: #e8e6df;
+  --muted: #82857b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #d4ff3f;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  color: var(--ink);
+}
+
+.theme-instrument .rig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 18px);
+  min-height: 100dvh;
+  padding: clamp(14px, 2.6vw, 32px);
+}
+
+.theme-instrument .rig-top,
+.theme-instrument .rig-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(760px, 100%);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.theme-instrument .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.theme-instrument .brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.theme-instrument .dim {
+  opacity: 0.5;
+}
+
+.theme-instrument .rig-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.theme-instrument .led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #474b44;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-instrument[data-running='true'] .led {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(212, 255, 63, 0.8);
+  animation: instrument-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes instrument-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* 机壳 */
+.theme-instrument .device {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 18px);
+  width: min(760px, 100%);
+  margin-block: auto;
+  padding: clamp(16px, 2.6vw, 26px);
+  background: linear-gradient(180deg, #191c18 0%, #141613 100%);
+  border: 1px solid #2b2f29;
+  border-radius: 22px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.4) inset,
+    0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.theme-instrument .device-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.theme-instrument .device-head b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 表盘 */
+.theme-instrument .lcd {
+  display: flex;
+  justify-content: center;
+  padding: clamp(4px, 1.4vw, 10px) 0;
+}
+
+.theme-instrument .dial {
+  position: relative;
+  width: min(72vw, 42vh, 372px);
+  width: min(72vw, 42dvh, 372px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+/* 凹陷的中央表盘 */
+.theme-instrument .dial::before {
+  content: '';
+  position: absolute;
+  inset: 11%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #20241e 0%, #131511 68%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) inset;
+}
+
+/* 外圈 60 格刻度 */
+.theme-instrument .ticks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -0.5deg,
+    rgba(232, 230, 223, 0.55) 0 1deg,
+    transparent 1deg 6deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 17px), #000 calc(100% - 16px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 17px), #000 calc(100% - 16px));
+  opacity: 0.85;
+}
+
+/* 剩余时间的环形弧 */
+.theme-instrument .arc {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    var(--accent) 0deg,
+    var(--accent) calc(var(--remaining, 1) * 360deg),
+    rgba(255, 255, 255, 0.07) calc(var(--remaining, 1) * 360deg)
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  filter: drop-shadow(0 0 6px rgba(212, 255, 63, 0.35));
+}
+
+.theme-instrument .readout {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.theme-instrument .time {
+  font-family: var(--mono);
+  font-size: clamp(3.2rem, 16vmin, 5.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.theme-instrument .phase {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: var(--accent);
+}
+
+.theme-instrument .bracket {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.theme-instrument .percent {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 阶段切换 */
+.theme-instrument .segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.theme-instrument .seg {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  padding: 10px 6px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-instrument .seg:hover {
+  color: var(--ink);
+}
+
+.theme-instrument .seg.is-active {
+  background: #23271d;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(212, 255, 63, 0.35);
+}
+
+/* 按键 */
+.theme-instrument .keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.theme-instrument .key {
+  appearance: none;
+  height: 54px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, background 0.18s ease;
+}
+
+.theme-instrument .key.primary {
+  flex: 1;
+  max-width: 280px;
+  border: none;
+  background: var(--accent);
+  color: #0c0e0a;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.22) inset,
+    0 10px 24px rgba(212, 255, 63, 0.14);
+}
+
+.theme-instrument .key.primary:hover {
+  filter: brightness(1.07);
+}
+
+.theme-instrument .key.primary:active {
+  transform: translateY(1px);
+}
+
+.theme-instrument .key.ghost {
+  width: 92px;
+  border: 1px solid var(--line-strong);
+  background: #1b1e1a;
+  color: #c9ccc2;
+}
+
+.theme-instrument .key.ghost:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+/* 参数区 */
+.theme-instrument .params {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.theme-instrument .params-label {
+  flex-basis: 100%;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.theme-instrument .param {
+  flex: 1 1 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px 8px 12px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.theme-instrument .param-name {
+  white-space: nowrap;
+}
+
+.theme-instrument .param-val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.theme-instrument .param input[type='number'] {
+  width: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.theme-instrument .param input[type='number']::-webkit-outer-spin-button,
+.theme-instrument .param input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.theme-instrument .param input[type='number']:focus {
+  outline: none;
+  color: #ffffff;
+}
+
+.theme-instrument .param i {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.theme-instrument .param input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.theme-instrument .key:focus-visible,
+.theme-instrument .seg:focus-visible,
+.theme-instrument .brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-instrument .rig-foot {
+  font-size: 9.5px;
+}
+
+.theme-instrument .touch-hint {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .theme-instrument .desk-hint {
+    display: none;
+  }
+
+  .theme-instrument .touch-hint {
+    display: inline;
+  }
+}
+
+/* 小屏手机 */
+@media (max-width: 640px) {
+  .theme-instrument .device {
+    padding: 14px;
+    border-radius: 18px;
+    gap: 12px;
+  }
+
+  .theme-instrument .dial {
+    width: min(76vw, 40vh, 340px);
+    width: min(76vw, 40dvh, 340px);
+  }
+
+  .theme-instrument .seg {
+    font-size: 11px;
+    padding: 9px 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .theme-instrument .key.ghost {
+    width: 74px;
+    font-size: 14px;
+  }
+
+  .theme-instrument .param {
+    flex-basis: calc(50% - 5px);
+  }
+
+  .theme-instrument .rig-foot {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}

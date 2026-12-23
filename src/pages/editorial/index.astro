@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/editorial.css';
+---
+
+<BaseLayout
+  title="纸本 · 番茄时钟"
+  description="杂志版式的番茄时钟：超大衬线数字、细线刻度、竖排宋体标题，适配手机、平板与桌面。"
+  bodyClass="theme-editorial"
+>
+  <div class="frame" data-pomodoro>
+    <header class="masthead">
+      <a class="brand" href={withBase('/')}>
+        <span class="brand-mark">番茄时钟</span>
+        <span class="brand-sub">Pomodoro</span>
+      </a>
+      <span class="issue">Focus Timer — Vol. 01</span>
+    </header>
+
+    <main class="grid">
+      <div class="headline-block">
+        <p class="eyebrow">把一段时间，完整地交给一件事</p>
+        <h1 class="headline" data-phase-label>专注</h1>
+      </div>
+
+      <nav class="phases" aria-label="计时阶段">
+        <button type="button" class="phase is-active" data-phase="focus">
+          <span class="phase-no">01</span>
+          <span class="phase-name">专注</span>
+          <span class="phase-mark" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="phase" data-phase="short">
+          <span class="phase-no">02</span>
+          <span class="phase-name">小憩</span>
+          <span class="phase-mark" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="phase" data-phase="long">
+          <span class="phase-no">03</span>
+          <span class="phase-name">长休息</span>
+          <span class="phase-mark" aria-hidden="true">→</span>
+        </button>
+      </nav>
+
+      <section class="clock" aria-label="计时器">
+        <div class="status">
+          <span class="status-item">
+            <i class="status-dot" aria-hidden="true"></i>
+            <span data-state-text>准备就绪</span>
+          </span>
+          <span class="status-item">已完成 <b data-completed>0</b> 个番茄</span>
+        </div>
+
+        <div class="time" data-time>25:00</div>
+
+        <div class="scale" aria-hidden="true">
+          <div class="scale-track">
+            <div class="scale-fill"></div>
+          </div>
+          <div class="scale-labels">
+            <span>00:00</span>
+            <span data-total-label>25:00</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="start" data-toggle aria-pressed="false">
+            <span data-toggle-label>开始</span>
+          </button>
+          <button type="button" class="link-btn" data-reset>重置</button>
+          <button type="button" class="link-btn" data-skip>跳过</button>
+        </div>
+
+        <div class="settings">
+          <span class="settings-title">时长 / 分钟</span>
+          <label class="field">
+            <span>专注</span>
+            <input type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>小憩</span>
+            <input type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>长休</span>
+            <input type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+          </label>
+          <label class="sound">
+            <input type="checkbox" data-sound checked />
+            <span>提示音</span>
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) mountPomodoro(root, 'pomodoro:settings:editorial');
+  </script>
+</BaseLayout>

@@ -1,0 +1,485 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="番茄时钟 · 三种风格"
+  description="可自定义时长的在线番茄钟，提供纸本、山气、仪表三种设计风格，适配手机、平板与桌面。"
+>
+  <main class="home">
+    <header class="home-top">
+      <span class="home-brand">番茄时钟</span>
+      <span class="home-note">Pomodoro — Three Ways</span>
+    </header>
+
+    <section class="intro">
+      <h1>三种风格，<br />同一段专注。</h1>
+      <p>
+        可自定义专注与小憩时长的在线番茄钟。挑一个顺眼的开始——手机上、平板上、电脑上都一样顺手。
+      </p>
+    </section>
+
+    <section class="grid" aria-label="风格版本">
+      <a class="card card-editorial" href={withBase('/editorial/')}>
+        <div class="shot shot-editorial" aria-hidden="true">
+          <div class="ed-top"><span>番茄时钟</span><span>Vol. 01</span></div>
+          <div class="ed-body">
+            <span class="ed-word">专注</span>
+            <span class="ed-num">25:00</span>
+          </div>
+          <div class="ed-rule"><span></span></div>
+        </div>
+        <div class="card-meta">
+          <span class="card-no">01</span>
+          <div class="card-text">
+            <h2>纸本</h2>
+            <p>杂志版式，超大衬线数字，一道朱红刻度</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="card card-still" href={withBase('/still/')}>
+        <div class="shot shot-still" aria-hidden="true">
+          <span class="st-seal">番</span>
+          <span class="st-ring">
+            <span class="st-read">
+              <span class="st-time">25:00</span>
+              <span class="st-phase">专注</span>
+            </span>
+          </span>
+        </div>
+        <div class="card-meta">
+          <span class="card-no">02</span>
+          <div class="card-text">
+            <h2>山气</h2>
+            <p>宣纸底色，宋体大字，柿红弧线与一枚小印</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="card card-instrument" href={withBase('/instrument/')}>
+        <div class="shot shot-instrument" aria-hidden="true">
+          <div class="in-top"><span>Ready</span><span>Cycle 0</span></div>
+          <div class="in-dial">
+            <span class="in-circle"></span>
+            <span class="in-time">25:00</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-no">03</span>
+          <div class="card-text">
+            <h2>仪表</h2>
+            <p>暗色机壳，刻度表盘，荧光黄绿的余量弧</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </section>
+
+    <p class="foot">
+      三版功能一致：专注 / 小憩 / 长休息时长都能自己定，设置自动保存在本机；完成后有柔和提示音，空格键可随时开始或暂停。
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .home {
+    width: min(1120px, 100% - 2rem);
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 2.75rem) 0 2.5rem;
+  }
+
+  .home-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(26, 24, 19, 0.14);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7f796b;
+  }
+
+  .home-brand {
+    color: #1a1813;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+  }
+
+  .home-note {
+    white-space: nowrap;
+  }
+
+  .intro {
+    margin: clamp(24px, 5vw, 56px) 0 clamp(22px, 3.4vw, 38px);
+  }
+
+  .intro h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #1a1813;
+  }
+
+  .intro p {
+    margin: 0;
+    max-width: 34em;
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    line-height: 1.8;
+    color: #6f6a5f;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 22px;
+    text-decoration: none;
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px rgba(40, 34, 24, 0.16);
+  }
+
+  .card:focus-visible {
+    outline: 2px solid #d8431f;
+    outline-offset: 3px;
+  }
+
+  .shot {
+    position: relative;
+    height: clamp(208px, 22vw, 252px);
+    overflow: hidden;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px 18px;
+  }
+
+  .card-no {
+    margin-top: 3px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-text h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .card-text p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    opacity: 0.72;
+  }
+
+  .card-arrow {
+    margin-top: 1px;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .card:hover .card-arrow {
+    transform: translateX(4px);
+  }
+
+  /* ── 01 纸本 ── */
+  .card-editorial {
+    background: #edeae2;
+    border: 1px solid rgba(26, 24, 19, 0.14);
+    color: #1a1813;
+  }
+
+  .shot-editorial {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 20px 18px;
+  }
+
+  .ed-top {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(26, 24, 19, 0.15);
+    font-size: 8.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7f796b;
+  }
+
+  .ed-body {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+  }
+
+  .ed-word {
+    writing-mode: vertical-rl;
+    font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1;
+  }
+
+  .ed-num {
+    font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+    font-size: clamp(2.7rem, 6.8vw, 4.4rem);
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+  }
+
+  .ed-rule {
+    position: relative;
+    height: 1px;
+    margin-top: 12px;
+    background: rgba(26, 24, 19, 0.3);
+  }
+
+  .ed-rule span {
+    position: absolute;
+    top: -0.5px;
+    left: 0;
+    width: 42%;
+    height: 2px;
+    background: #d8431f;
+  }
+
+  .card-editorial .card-no {
+    color: #d8431f;
+    opacity: 1;
+  }
+
+  /* ── 02 山气 ── */
+  .card-still {
+    background: linear-gradient(180deg, #f7f3e8 0%, #efe8d8 100%);
+    border: 1px solid rgba(44, 43, 36, 0.12);
+    color: #2c2b24;
+    font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+  }
+
+  .shot-still {
+    display: grid;
+    place-items: center;
+  }
+
+  .st-seal {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background: #c4552c;
+    color: #fdf9ef;
+    font-family: 'Songti SC', 'STSong', serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    transform: rotate(-3deg);
+  }
+
+  .st-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 148px;
+    height: 148px;
+  }
+
+  .st-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from -90deg, #c4552c 0 286deg, rgba(44, 43, 36, 0.14) 286deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  }
+
+  .st-ring::after {
+    content: '';
+    position: absolute;
+    inset: 9%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #fffdf5 0%, rgba(245, 236, 217, 0.3) 72%);
+  }
+
+  .st-read {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .st-time {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  .st-phase {
+    font-size: 10px;
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
+    color: #c4552c;
+  }
+
+  .card-still .card-no {
+    color: #c4552c;
+    opacity: 1;
+  }
+
+  /* ── 03 仪表 ── */
+  .card-instrument {
+    background-color: #0b0c0b;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e8e6df;
+  }
+
+  .shot-instrument {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px 16px;
+  }
+
+  .in-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #82857b;
+  }
+
+  .in-dial {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    margin-top: 4px;
+  }
+
+  .in-circle {
+    position: relative;
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, #20241e 0%, #131511 68%);
+  }
+
+  .in-circle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from -0.5deg,
+      rgba(232, 230, 223, 0.55) 0 1.2deg,
+      transparent 1.2deg 7deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px));
+  }
+
+  .in-circle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from -90deg, #d4ff3f 0 252deg, rgba(255, 255, 255, 0.08) 252deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  }
+
+  .in-time {
+    position: absolute;
+    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #e8e6df;
+  }
+
+  .card-instrument .card-no {
+    color: #d4ff3f;
+    opacity: 1;
+  }
+
+  .card-instrument:focus-visible {
+    outline-color: #d4ff3f;
+  }
+
+  .foot {
+    margin: 22px 0 0;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #8a8478;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .shot {
+      height: 188px;
+    }
+
+    .ed-num {
+      font-size: clamp(3rem, 13vw, 4.4rem);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .home-note {
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+    }
+
+    .card-meta {
+      padding: 14px 16px 16px;
+    }
+  }
+</style>

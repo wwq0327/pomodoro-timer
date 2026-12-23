@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/instrument.css';
+---
+
+<BaseLayout
+  title="仪表 · 番茄时钟"
+  description="精密仪表风格的暗色番茄时钟：刻度表盘、荧光黄绿余量弧、等宽数字，适配手机、平板与桌面。"
+  bodyClass="theme-instrument"
+>
+  <div class="rig" data-pomodoro>
+    <header class="rig-top">
+      <a class="brand" href={withBase('/')}>
+        <span class="brand-dot" aria-hidden="true"></span>
+        Pomodoro <span class="dim">/</span> Instrument 01
+      </a>
+      <span class="rig-state">
+        <i class="led" aria-hidden="true"></i>
+        <span data-state-code>READY</span>
+      </span>
+    </header>
+
+    <main class="device">
+      <div class="device-head">
+        <span>Timer · 60Hz</span>
+        <span>Cycle <b data-completed>0</b></span>
+      </div>
+
+      <div class="lcd">
+        <div class="dial">
+          <div class="ticks" aria-hidden="true"></div>
+          <div class="arc" aria-hidden="true"></div>
+          <div class="readout">
+            <span class="time" data-time>25:00</span>
+            <span class="phase">
+              <span class="bracket" aria-hidden="true">[</span>
+              <span data-phase-label>专注</span>
+              <span class="bracket" aria-hidden="true">]</span>
+            </span>
+            <span class="percent" data-percent aria-hidden="true">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="segments" role="group" aria-label="计时阶段">
+        <button type="button" data-phase="focus" class="seg is-active">01 专注</button>
+        <button type="button" data-phase="short" class="seg">02 短休</button>
+        <button type="button" data-phase="long" class="seg">03 长休</button>
+      </div>
+
+      <div class="keys">
+        <button type="button" class="key ghost" data-reset>重置</button>
+        <button type="button" class="key primary" data-toggle aria-pressed="false">
+          <span data-toggle-label>开始</span>
+        </button>
+        <button type="button" class="key ghost" data-skip>跳过</button>
+      </div>
+
+      <div class="params">
+        <span class="params-label">Parameters / 分钟</span>
+        <label class="param">
+          <span class="param-name">Focus</span>
+          <span class="param-val">
+            <input type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+            <i>min</i>
+          </span>
+        </label>
+        <label class="param">
+          <span class="param-name">Short</span>
+          <span class="param-val">
+            <input type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+            <i>min</i>
+          </span>
+        </label>
+        <label class="param">
+          <span class="param-name">Long</span>
+          <span class="param-val">
+            <input type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+            <i>min</i>
+          </span>
+        </label>
+        <label class="param">
+          <span class="param-name">Sound</span>
+          <input type="checkbox" data-sound checked />
+        </label>
+      </div>
+    </main>
+
+    <footer class="rig-foot">
+      <span class="desk-hint">Space — Start / Pause</span>
+      <span class="touch-hint">Tap Start — Focus</span>
+      <span>Local Only · 设置仅存本机</span>
+    </footer>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) mountPomodoro(root, 'pomodoro:settings:instrument');
+  </script>
+</BaseLayout>

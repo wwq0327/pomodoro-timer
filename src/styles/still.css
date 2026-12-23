@@ -1,0 +1,441 @@
+/* 山气 Still —— 宣纸底色、宋体大字、柿红进度弧、竖排题句的东方静气 */
+
+body.theme-still {
+  --paper: #f4efe3;
+  --ink: #2c2b24;
+  --muted: #8b8676;
+  --moss: #44594a;
+  --moss-dark: #33463a;
+  --persimmon: #c4552c;
+  --line: rgba(44, 43, 36, 0.14);
+  --serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, #fbf8ef 0%, rgba(251, 248, 239, 0) 55%),
+    linear-gradient(180deg, #f7f3e8 0%, #efe8d8 100%);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+.theme-still .page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-top: clamp(18px, 3vw, 32px);
+}
+
+/* 顶部 */
+.theme-still .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3vw, 24px);
+}
+
+.theme-still .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.theme-still .seal {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--persimmon);
+  color: #fdf9ef;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1.5px rgba(253, 249, 239, 0.35);
+  transform: rotate(-3deg);
+}
+
+.theme-still .brand-name {
+  font-size: 18px;
+  letter-spacing: 0.22em;
+}
+
+.theme-still .top-note {
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 舞台：两侧竖排题句 + 中间圆盘 */
+.theme-still .stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(12px, 2vw, 24px) clamp(16px, 3vw, 32px);
+}
+
+.theme-still .side {
+  display: flex;
+  align-items: center;
+}
+
+.theme-still .side-left {
+  justify-content: flex-start;
+}
+
+.theme-still .side-right {
+  justify-content: flex-end;
+}
+
+.theme-still .vertical {
+  writing-mode: vertical-rl;
+  font-size: 13.5px;
+  letter-spacing: 0.44em;
+  line-height: 1;
+  color: rgba(44, 43, 36, 0.52);
+  user-select: none;
+}
+
+.theme-still .vertical-small {
+  font-size: 12px;
+  color: rgba(44, 43, 36, 0.4);
+}
+
+.theme-still .center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3vh, 28px);
+}
+
+/* 圆形计时盘 */
+.theme-still .dial {
+  position: relative;
+  width: min(84vw, 52vh, 460px);
+  width: min(84vw, 52dvh, 460px);
+  aspect-ratio: 1;
+}
+
+.theme-still .halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 252, 242, 0.95) 0%,
+    rgba(245, 236, 217, 0.42) 56%,
+    rgba(245, 236, 217, 0) 72%
+  );
+  box-shadow: inset 0 0 60px rgba(255, 250, 238, 0.6);
+  transition: opacity 0.4s ease;
+}
+
+.theme-still[data-running='true'] .halo {
+  animation: still-breathe 5s ease-in-out infinite;
+}
+
+@keyframes still-breathe {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.theme-still .ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.theme-still .ring-track {
+  fill: none;
+  stroke: rgba(44, 43, 36, 0.11);
+  stroke-width: 1;
+}
+
+.theme-still .ring-bar {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(196, 85, 44, 0.18));
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+.theme-still .readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.theme-still .time {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 13vmin, 5.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.theme-still .phase {
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  color: var(--persimmon);
+  transition: color 0.2s ease;
+}
+
+/* 控制 */
+.theme-still .controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 22px);
+}
+
+.theme-still .main-btn {
+  appearance: none;
+  height: clamp(50px, 4.6vw, 58px);
+  padding: 0 clamp(34px, 4vw, 48px);
+  border: none;
+  border-radius: 999px;
+  background: var(--moss);
+  color: #f7f3e8;
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(68, 89, 74, 0.22);
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.12s ease;
+}
+
+.theme-still .main-btn:hover {
+  background: var(--persimmon);
+  box-shadow: 0 8px 22px rgba(196, 85, 44, 0.24);
+}
+
+.theme-still .main-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.theme-still .ghost-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 10px 4px;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-still .ghost-btn:hover {
+  color: var(--ink);
+  border-bottom-color: rgba(44, 43, 36, 0.3);
+}
+
+.theme-still .harvest {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.theme-still .harvest b {
+  color: var(--ink);
+  font-weight: 700;
+  margin: 0 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 底部：阶段与时长 */
+.theme-still .bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 24px) clamp(18px, 2.4vw, 28px);
+}
+
+.theme-still .phases {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 16px);
+}
+
+.theme-still .phase-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 6px 2px;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-still .phase-btn:hover {
+  color: var(--ink);
+}
+
+.theme-still .phase-btn.is-active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--persimmon);
+}
+
+.theme-still .sep {
+  color: rgba(44, 43, 36, 0.28);
+  user-select: none;
+}
+
+.theme-still .settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px clamp(10px, 2vw, 16px);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.theme-still .fill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  cursor: text;
+}
+
+.theme-still .fill input {
+  width: 40px;
+  padding: 2px 0;
+  border: none;
+  border-bottom: 1px solid rgba(44, 43, 36, 0.28);
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--persimmon);
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  transition: border-color 0.2s ease;
+}
+
+.theme-still .fill input::-webkit-outer-spin-button,
+.theme-still .fill input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.theme-still .fill input:focus {
+  outline: none;
+  border-bottom-color: var(--persimmon);
+}
+
+.theme-still .sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.theme-still .sound input {
+  accent-color: var(--persimmon);
+}
+
+.theme-still .main-btn:focus-visible,
+.theme-still .ghost-btn:focus-visible,
+.theme-still .phase-btn:focus-visible,
+.theme-still .brand:focus-visible {
+  outline: 2px solid var(--persimmon);
+  outline-offset: 3px;
+}
+
+/* 平板 / 手机 */
+@media (max-width: 900px) {
+  .theme-still .stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .theme-still .side {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-still .top-note {
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .theme-still .brand-name {
+    font-size: 16px;
+  }
+
+  .theme-still .seal {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+
+  .theme-still .dial {
+    width: min(84vw, 46vh, 380px);
+    width: min(84vw, 46dvh, 380px);
+  }
+
+  .theme-still .center {
+    gap: 18px;
+  }
+
+  .theme-still .bar {
+    gap: 10px;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .theme-still .settings {
+    font-size: 13px;
+    gap: 8px 10px;
+  }
+
+  .theme-still .settings .sep {
+    display: none;
+  }
+
+  .theme-still .fill input {
+    width: 34px;
+  }
+}

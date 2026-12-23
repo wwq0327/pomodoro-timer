@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import '../../styles/still.css';
+---
+
+<BaseLayout
+  title="山气 · 番茄时钟"
+  description="宣纸底色与宋体大字的番茄时钟：柿红进度弧、竖排题句，适配手机、平板与桌面。"
+  bodyClass="theme-still"
+>
+  <div class="page" data-pomodoro>
+    <header class="top">
+      <a class="brand" href={withBase('/')}>
+        <span class="seal" aria-hidden="true">番</span>
+        <span class="brand-name">番茄时钟</span>
+      </a>
+      <span class="top-note">慢一点，也没关系</span>
+    </header>
+
+    <main class="stage">
+      <aside class="side side-left" aria-hidden="true">
+        <span class="vertical">只做眼前这一件事</span>
+      </aside>
+
+      <div class="center">
+        <div class="dial">
+          <div class="halo" aria-hidden="true"></div>
+          <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="still-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c4552c"></stop>
+                <stop offset="100%" stop-color="#a84524"></stop>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="200" cy="200" r="186"></circle>
+            <circle class="ring-bar" data-ring cx="200" cy="200" r="186" stroke="url(#still-grad)"></circle>
+          </svg>
+          <div class="readout">
+            <span class="time" data-time>25:00</span>
+            <span class="phase" data-phase-label>专注</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="ghost-btn" data-reset>重置</button>
+          <button type="button" class="main-btn" data-toggle aria-pressed="false">
+            <span data-toggle-label>开始</span>
+          </button>
+          <button type="button" class="ghost-btn" data-skip>跳过</button>
+        </div>
+
+        <p class="harvest">今日已收下 <b data-completed>0</b> 个番茄</p>
+      </div>
+
+      <aside class="side side-right" aria-hidden="true">
+        <span class="vertical vertical-small">慢慢来，比较快</span>
+      </aside>
+    </main>
+
+    <footer class="bar">
+      <div class="phases" role="group" aria-label="计时阶段">
+        <button type="button" class="phase-btn is-active" data-phase="focus">专注</button>
+        <span class="sep" aria-hidden="true">·</span>
+        <button type="button" class="phase-btn" data-phase="short">小憩</button>
+        <span class="sep" aria-hidden="true">·</span>
+        <button type="button" class="phase-btn" data-phase="long">长休息</button>
+      </div>
+
+      <div class="settings">
+        <label class="fill">
+          专注
+          <input type="number" data-input-focus min="1" max="180" step="1" inputmode="numeric" />
+          分
+        </label>
+        <span class="sep" aria-hidden="true">·</span>
+        <label class="fill">
+          小憩
+          <input type="number" data-input-short min="1" max="120" step="1" inputmode="numeric" />
+          分
+        </label>
+        <span class="sep" aria-hidden="true">·</span>
+        <label class="fill">
+          长休
+          <input type="number" data-input-long min="1" max="120" step="1" inputmode="numeric" />
+          分
+        </label>
+        <span class="sep" aria-hidden="true">·</span>
+        <label class="sound">
+          <input type="checkbox" data-sound checked />
+          提示音
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    import { mountPomodoro } from '../../scripts/mount';
+
+    const root = document.querySelector<HTMLElement>('[data-pomodoro]');
+    if (root) mountPomodoro(root, 'pomodoro:settings:still');
+  </script>
+</BaseLayout>
